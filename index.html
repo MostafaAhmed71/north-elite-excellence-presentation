@@ -1,0 +1,512 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>من الانطلاق إلى التميز — متوسطة وثانوية نخبة الشمال الأهلية</title><style>@font-face{font-family:Cairo;src:url(fonts/Cairo_400Regular.ttf);font-weight:400}
+@font-face{font-family:Cairo;src:url(fonts/Cairo_700Bold.ttf);font-weight:700}
+@font-face{font-family:Cairo;src:url(fonts/Cairo_800ExtraBold.ttf);font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#FEFAEE;transition:background .6s;overflow:hidden;font-family:Cairo,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;width:1920px;height:1080px;left:50%;top:50%;transform-origin:center center;overflow:hidden;background:#FEFAEE}
+.slide{position:absolute;inset:0;background:#FEFAEE;opacity:0;visibility:hidden;color:#2E4442;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;z-index:2}
+.slide.leaving{visibility:visible;z-index:1}
+.slide.bg-ink{background:#0B3B39}
+.abs{position:absolute}.fill{inset:0}
+.row{display:flex}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.slide.dark .grain{mix-blend-mode:overlay;opacity:.12}
+.blob{border-radius:50%;filter:blur(130px)}
+.kb{will-change:transform}
+.slide.active .kb{animation:kb 16s ease-out forwards}
+@keyframes kb{from{transform:scale(1.0)}to{transform:scale(1.09)}}
+.kb-wrap{overflow:hidden}
+.kick{font-weight:700;font-size:26px}
+.h1{font-weight:800;font-size:84px;line-height:1.2;color:#0B3B39}
+.mega{font-weight:800;font-size:176px;line-height:1.12}
+.mega2{font-weight:800;font-size:150px;line-height:1.15}
+.lead{font-size:34px}
+.lead2{font-size:30px;line-height:1.6;color:#2E4442}
+.note{font-size:20px;color:#5F716E;line-height:1.6}
+.pill{display:inline-flex;align-items:center;padding:12px 28px;border-radius:44px;font-weight:700;font-size:24px;white-space:nowrap}
+.pill.dark{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(14px)}
+.pill.light{background:rgba(255,255,255,.7);border:1.5px solid #fff;color:#0B3B39;box-shadow:0 10px 30px -12px rgba(11,59,57,.25);backdrop-filter:blur(14px)}
+.pill.light.big{font-size:22px;padding:14px 26px}
+.pill.solid{color:#fff}
+.pill.glass{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(18px) saturate(150%);font-size:26px;padding:14px 30px}
+.pill.glass.sm{font-size:20px;padding:10px 22px}
+.glass{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);backdrop-filter:blur(20px) saturate(150%);color:#fff}
+.gbox{border-radius:26px;padding:22px 34px}
+.bar4{display:block;width:64px;height:7px;border-radius:4px}
+.outline{font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.4)}
+.outline.big{font-size:780px;-webkit-text-stroke:3px rgba(255,255,255,.32)}
+.photo{border-radius:30px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(11,59,57,.45)}
+.cap{position:absolute;right:22px;bottom:20px;padding:8px 18px;border-radius:30px;background:rgba(3,40,38,.55);backdrop-filter:blur(10px);color:#fff;font-weight:700;font-size:20px}
+.dchip{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:24px;color:#0B3B39}
+.dchip i{display:block;width:14px;height:14px;border-radius:50%}
+/* stats */
+.stat{min-width:340px}
+.snum{font-weight:800;font-size:190px;line-height:1;font-variant-numeric:tabular-nums}
+.slab{font-size:30px;font-weight:700;color:#5F716E;margin-top:4px}
+/* committee */
+.memgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+.mem{display:flex;align-items:center;gap:22px;padding:22px 28px;border-radius:24px;background:rgba(255,255,255,.72);border:1.5px solid #fff;box-shadow:0 14px 36px -18px rgba(11,59,57,.3);backdrop-filter:blur(16px)}
+.mem.lead{background:linear-gradient(135deg,#FE7A08,#E8650A);border-color:transparent}
+.mem.lead .mn,.mem.lead .mr,.mem.lead .mi{color:#fff}
+.mi{font-weight:800;font-size:30px;color:#D9D0B5;width:50px}
+.mn{font-weight:800;font-size:34px;color:#0B3B39;line-height:1.3}
+.mr{font-size:22px;color:#5F716E}
+/* blocks */
+.block{border-radius:28px;border:1.5px solid;padding:26px 36px}
+.bk{font-weight:700;font-size:22px}.bt{font-weight:800;font-size:46px;color:#0B3B39;line-height:1.3}.bv{font-weight:800;font-size:40px}.bv small{font-size:20px;font-weight:700;opacity:.8}
+/* swot */
+.swgrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:18px}
+.swc{border-radius:30px;padding:36px 44px;box-shadow:0 30px 50px -30px rgba(11,59,57,.5)}
+.swt{font-weight:800;font-size:46px;margin-bottom:10px}
+.swc ul{list-style:none}.swc li{font-size:26px;line-height:1.65;padding-right:26px;position:relative}
+.swc li:before{content:"";position:absolute;right:0;top:20px;width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.6}
+/* chain */
+.chain{gap:10px}
+.chv{flex:1;height:88px;background:rgba(5,94,91,.10);clip-path:polygon(100% 0,14% 0,0 50%,14% 100%,100% 100%,86% 50%);display:flex;align-items:center;justify-content:center;padding:0 40px}
+.chv:first-child{clip-path:polygon(100% 0,14% 0,0 50%,14% 100%,100% 100%)}
+.chv span{font-weight:800;font-size:24px;color:#0B3B39;text-align:center}
+.chv.last{background:#FE7A08}.chv.last span{color:#fff}
+.chv.o{background:rgba(254,122,8,.12)}.chv.o.last{background:#055E5B}
+/* map */
+.mapgrid{inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.mpanel{position:relative;overflow:hidden;cursor:pointer;border-left:2px solid rgba(255,255,255,.15)}
+.mpanel:hover .outline{-webkit-text-stroke-color:rgba(255,255,255,.8)}
+/* docs */
+.doc{border-radius:10px;box-shadow:0 40px 70px -25px rgba(11,59,57,.55);background:#fff}
+.steprow{display:flex;align-items:center;gap:28px;padding:20px 0;border-bottom:1.5px solid rgba(11,59,57,.1)}
+.sn{font-weight:800;font-size:70px;color:#E8650A;width:120px;line-height:1}
+.st{font-weight:800;font-size:36px;color:#0B3B39}.ss{font-size:22px;color:#5F716E}
+.quote{font-weight:800;font-size:36px;line-height:1.5;color:#055E5B;padding:24px 36px;border-right:8px solid #FE7A08;background:rgba(255,255,255,.6);border-radius:16px}
+/* list */
+.li{padding:20px 0;border-bottom:1.5px solid rgba(11,59,57,.1)}
+.li b{display:block;font-weight:800;font-size:34px;color:#0B3B39}.li span{font-size:23px;color:#5F716E}
+.li.sm{padding:9px 0}.li.sm b{font-size:27px}.li.sm span{font-size:20px}
+.bigli{display:flex;align-items:center;gap:26px;font-weight:800;font-size:36px;color:#0B3B39;padding:12px 0;border-bottom:1.5px solid rgba(11,59,57,.1)}
+.bigli span{font-size:28px;color:#138A7C;width:56px}
+/* devices */
+.laptop .scr{width:100%;aspect-ratio:16/9;border:16px solid #13302E;border-radius:22px;background-size:cover;background-position:top center;box-shadow:0 50px 80px -30px rgba(11,59,57,.55)}
+.laptop .base{height:22px;margin:0 -6%;background:linear-gradient(180deg,#DCE1E0,#A6B0AE);border-radius:0 0 30px 30px}
+.phone .scr{width:100%;aspect-ratio:9/19;border:10px solid #13302E;border-radius:38px;background-size:cover;box-shadow:0 40px 60px -20px rgba(11,59,57,.55)}
+/* bars */
+.hbar{display:flex;align-items:center;gap:20px;margin:14px 0}
+.hbar .hl{width:110px;font-size:24px;font-weight:700;color:#5F716E}
+.hbar i{display:block;height:34px;border-radius:18px;width:0}
+.hbar b{font-size:28px;font-weight:800;color:#5F716E}
+.hbar.sm{margin:3px 0}.hbar.sm i{height:14px}.hbar.sm .hl{font-size:19px}.hbar.sm b{font-size:20px}
+.subj{padding:8px 0 14px;border-bottom:1.5px solid rgba(11,59,57,.1)}
+/* table */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(11,59,57,.4);background:#fff}
+.tbl th{background:#055E5B;color:#fff;font-weight:800;font-size:24px;padding:16px 18px;text-align:right}
+.tbl td{font-size:24px;padding:13px 18px;border-top:1px solid #EFE8D3;color:#2E4442}
+.tbl tr:nth-child(even) td{background:#FBF5E4}
+.tbl td:first-child{font-weight:800;color:#0B3B39}.tbl td:nth-child(5){font-weight:800;color:#E8650A}.tbl td:nth-child(6){font-weight:800;color:#055E5B}
+/* medal */
+.medal{width:190px;height:190px;border-radius:50%;border:8px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.12);backdrop-filter:blur(10px)}
+.medal b{font-weight:800;font-size:84px;line-height:1}.medal span{font-size:18px;font-weight:700}
+/* bento */
+.bento{display:grid;grid-template-columns:1.25fr .7fr .7fr;grid-template-rows:1fr 1fr;gap:20px}
+.bento .photo{position:relative}
+.bt1{grid-row:1/3}.bt2{}.bt3{}.bt4{}.bt5{}
+/* platforms */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:22px}
+.ptile{position:relative;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 24px 44px -24px rgba(11,59,57,.45);border:1.5px solid #fff}
+.pimg{position:absolute;inset:0 0 56px 0;background-size:cover;background-position:top center}
+.pl{position:absolute;right:0;left:0;bottom:0;height:56px;display:flex;align-items:center;gap:12px;padding:0 22px;font-weight:800;font-size:22px;color:#0B3B39;background:#fff}
+.pl i{display:block;width:12px;height:12px;border-radius:50%}
+/* next */
+.nx{width:300px;text-align:center}
+.nxn{font-weight:800;font-size:92px;line-height:1}
+.nxd{width:30px;height:30px;border-radius:50%;margin:22px auto;border:6px solid #FEFAEE;box-shadow:0 0 0 2px rgba(11,59,57,.15)}
+.nxt{font-weight:800;font-size:38px;color:#0B3B39;line-height:1.3}
+.nxs{font-size:24px;color:#5F716E;margin-top:10px;line-height:1.5}
+/* hud */
+#hud{position:fixed;left:0;right:0;bottom:0;height:6px;z-index:10;opacity:.0;transition:opacity .4s}
+body:hover #hud{opacity:1}
+#prog{position:absolute;inset:0;background:rgba(255,255,255,.08)}#prog i{display:block;height:100%;background:#FE7A08;width:0;transition:width .5s}
+#cnt{position:fixed;left:16px;bottom:14px;color:rgba(255,255,255,.5);font:700 13px Cairo}
+
+.cstep{display:flex;align-items:center;gap:16px;height:110px;padding:0 26px;border-radius:22px;background:rgba(255,255,255,.75);border:1.5px solid #fff;box-shadow:0 14px 34px -18px rgba(11,59,57,.3);font-weight:800;font-size:28px;color:#0B3B39}
+.cstep span{font-size:24px;color:#E8650A}
+.cstep:last-child{background:#FE7A08;color:#fff}.cstep:last-child span{color:#fff}
+.initv{padding:16px 28px;border-radius:22px;background:rgba(5,94,91,.07);border:1.5px solid rgba(5,94,91,.15)}
+.initv b{display:block;font-weight:800;font-size:32px;color:#055E5B}.initv span{font-size:23px;color:#5F716E}
+
+#restart{position:fixed;left:22px;bottom:22px;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:40px;border:1.5px solid rgba(255,255,255,.6);background:rgba(11,59,57,.55);color:#fff;font:700 17px Cairo;cursor:pointer;backdrop-filter:blur(14px);box-shadow:0 10px 30px -10px rgba(0,0,0,.4);opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s,background .2s;pointer-events:none}
+#restart.show{opacity:1;transform:none;pointer-events:auto}
+#restart:hover{background:#FE7A08;border-color:#FE7A08}
+.again{display:inline-flex;align-items:center;gap:16px;padding:20px 44px;border-radius:60px;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;font:800 30px Cairo;cursor:pointer;backdrop-filter:blur(16px);transition:background .2s,transform .2s}
+.again:hover{background:#FE7A08;border-color:#FE7A08;transform:scale(1.04)}
+
+.dbar{background:rgba(255,255,255,.7);border:1.5px solid;border-radius:28px;padding:26px 36px;box-shadow:0 18px 40px -24px rgba(11,59,57,.35);backdrop-filter:blur(14px)}
+.track{height:16px;border-radius:10px;background:rgba(11,59,57,.08);margin-top:14px;display:flex;justify-content:flex-start}
+.track i{display:block;height:100%;border-radius:10px;width:0}
+
+.gcard{padding:26px 36px;border-radius:28px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.22);backdrop-filter:blur(20px) saturate(150%);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.gk{font-weight:700;font-size:22px}.gt{font-weight:800;font-size:50px;color:#fff;line-height:1.3}.gv{font-weight:800;font-size:54px}.gv small{font-size:34px;opacity:.5;margin:0 6px}
+</style></head><body>
+<div id="stage"><section class="slide dark " data-i="0" data-dom="0">
+<div class="abs fill kb" style="background:url(img/building2.jpg) center 40%/cover"></div>
+<div class="abs fill" style="background:linear-gradient(270deg,rgba(3,52,50,.97) 0%,rgba(5,94,91,.88) 36%,rgba(5,94,91,.35) 64%,rgba(5,94,91,.05) 88%)"></div>
+<div class="abs fill" style="background:linear-gradient(0deg,rgba(3,40,38,.6),transparent 45%)"></div>
+<img class="abs" src="img/logo.png" style="right:120px;top:90px;width:170px" data-a="fade">
+<div class="abs kick" style="right:120px;top:300px;color:#FEAC24" data-a="up">عرض لجنة التميز المدرسي · العام الدراسي 1448هـ</div>
+<div class="abs mega" style="right:112px;top:350px;color:#fff" data-a="up">من الانطلاق</div>
+<div class="abs mega" style="right:112px;top:540px;color:#FEAC24" data-a="up">إلى التميز</div>
+<div class="abs lead" style="right:120px;top:770px;color:rgba(255,255,255,.88)" data-a="up">رحلة مدرستنا في المجالات الأربعة للتقويم المدرسي</div>
+<div class="abs row" style="right:120px;bottom:110px;gap:18px" data-a="up">
+ <span class="pill dark">متوسطة وثانوية نخبة الشمال الأهلية</span>
+ <span style="color:rgba(255,255,255,.78);font-size:24px">رفحاء · إدارة تعليم الحدود الشمالية · بإشراف مدير المدرسة محمد نصر الدين</span></div>
+<div class="abs row" style="left:110px;bottom:124px;gap:14px" data-a="fade"><i class="bar4" style="background:#055E5B;box-shadow:0 0 0 1px rgba(255,255,255,.5)"></i><i class="bar4" style="background:#FE7A08"></i><i class="bar4" style="background:#FEAC24"></i><i class="bar4" style="background:#2BB3A3"></i></div>
+<div class="grain"></div></section>
+<section class="slide " data-i="1" data-dom="0">
+<div class="abs kb" style="left:0;top:0;bottom:0;width:820px;background:url(img/group2.jpg) center/cover"></div>
+<div class="abs" style="left:0;top:0;bottom:0;width:820px;background:linear-gradient(90deg,rgba(254,250,238,0) 45%,#FEFAEE 100%)"></div>
+<div class="abs blob" style="right:-250px;top:-250px;width:800px;height:800px;background:#FEAC24;opacity:.18"></div>
+<div class="abs kick" style="right:120px;top:150px;color:#E8650A" data-a="up">رؤيتنا</div>
+<div class="abs" style="right:120px;top:205px;width:1000px;font-weight:800;font-size:60px;line-height:1.45;color:#0B3B39" data-a="up">أن نكون بيئة تعليمية رائدة ومستدامة، تخرّج جيلًا واعيًا ومبتكرًا، قادرًا على الإسهام بفاعلية في بناء مجتمعه ومواجهة تحديات المستقبل بثقة وكفاءة.</div>
+<div class="abs" style="right:120px;top:640px;width:1000px" data-a="up"><div class="kick" style="color:#055E5B">رسالتنا</div>
+<div style="font-size:27px;line-height:1.75;color:#2E4442;margin-top:6px">تعليم نوعي محفّز للتميز والإبداع، بمنهج متطور وبيئة آمنة وداعمة وكادر مؤهل وملهم، وشراكة مجتمعية تمكّن طلابنا من تحقيق أقصى إمكاناتهم.</div></div>
+<div class="abs row" style="right:120px;top:880px;gap:14px;flex-wrap:wrap;width:1020px" data-a="up">
+<span class="pill light">التميز</span><span class="pill light">التعاون</span><span class="pill light">الابتكار</span><span class="pill light">المسؤولية</span><span class="pill light">الاحترام</span><span class="pill light">التعلم المستمر</span><span class="pill light">الشفافية</span></div>
+<div class="grain"></div></section>
+<section class="slide " data-i="2" data-dom="0">
+<div class="abs blob" style="left:-200px;top:-300px;width:800px;height:800px;background:#2BB3A3;opacity:.16"></div>
+<div class="abs kick" style="right:120px;top:90px;color:#E8650A" data-a="up">مجمّع واحد · مرحلتان · مبنى مستقل</div>
+<div class="abs h1" style="right:120px;top:130px" data-a="up">المدرسة بالأرقام</div>
+<div class="abs row" style="right:120px;left:120px;top:300px;justify-content:space-between">
+<div class="stat" data-a="up"><div class="snum" style="color:#055E5B" data-count="505">505</div><div class="slab">طالبًا في المرحلتين</div></div><div class="stat" data-a="up"><div class="snum" style="color:#E8650A" data-count="21">21</div><div class="slab">فصلًا دراسيًا</div></div><div class="stat" data-a="up"><div class="snum" style="color:#055E5B" data-count="28">28</div><div class="slab">معلمًا</div></div><div class="stat" data-a="up"><div class="snum" style="color:#B97F00" data-count="6">6</div><div class="slab">مرافق تعليمية مساندة</div></div></div>
+<div class="abs photo kb-wrap" style="left:120px;right:120px;top:600px;bottom:110px" data-a="fade"><div class="abs fill kb" style="background:url(img/chem1.jpg) center 35%/cover"></div>
+<div class="abs fill" style="background:linear-gradient(0deg,rgba(3,40,38,.75),transparent 55%)"></div>
+<div class="abs row" style="right:40px;bottom:34px;gap:18px"><span class="pill solid" style="background:#055E5B">المتوسطة: 236 طالبًا · 11 فصلًا</span><span class="pill solid" style="background:#FE7A08">الثانوية: 269 طالبًا · 10 فصول</span></div>
+<div class="abs" style="left:40px;bottom:40px;color:rgba(255,255,255,.85);font-size:22px">مختبر علوم · معمل حاسب · مصادر تعلم · صالة رياضية · قاعة متعددة الأغراض · مكتبة</div></div>
+<div class="grain"></div></section>
+<section class="slide " data-i="3" data-dom="0">
+<img class="abs" src="img/logo.png" style="left:150px;top:260px;width:560px;opacity:.10;filter:grayscale(.2)">
+<div class="abs blob" style="left:-250px;bottom:-300px;width:900px;height:900px;background:#FEAC24;opacity:.15"></div>
+<div class="abs kick" style="right:120px;top:90px;color:#E8650A" data-a="up">8 أعضاء · قيادة تشاركية</div>
+<div class="abs h1" style="right:120px;top:130px" data-a="up">لجنة التميز: العقل المخطط للتحسين</div>
+<div class="abs lead2" style="right:120px;top:265px;width:1100px" data-a="up">تحلّل الواقع، وتحدد الأولويات، وتصمّم البرامج، وتتابع التنفيذ بالشواهد.</div>
+<div class="abs memgrid" style="right:120px;top:380px;width:1180px"><div class="mem lead" data-a="up"><span class="mi">01</span><div><div class="mn">محمد نصر الدين</div><div class="mr">مدير المدرسة · رئيسًا</div></div></div><div class="mem" data-a="up"><span class="mi">02</span><div><div class="mn">مكتوم بن فواز الشمري</div><div class="mr">وكيل المدرسة · نائبًا للرئيس</div></div></div><div class="mem" data-a="up"><span class="mi">03</span><div><div class="mn">عمرو مجدي عزت</div><div class="mr">موجه طلابي</div></div></div><div class="mem" data-a="up"><span class="mi">04</span><div><div class="mn">أحمد مدحت الأمين</div><div class="mr">رائد النشاط</div></div></div><div class="mem" data-a="up"><span class="mi">05</span><div><div class="mn">محمد إسماعيل داود</div><div class="mr">معلم</div></div></div><div class="mem" data-a="up"><span class="mi">06</span><div><div class="mn">سلطان بن صليع الشمري</div><div class="mr">معلم</div></div></div><div class="mem" data-a="up"><span class="mi">07</span><div><div class="mn">سلطان بن سمير الشمري</div><div class="mr">معلم</div></div></div><div class="mem" data-a="up"><span class="mi">08</span><div><div class="mn">جمال محمد أحمد</div><div class="mr">معلم</div></div></div></div>
+<div class="grain"></div></section>
+<section class="slide dark " data-i="4" data-dom="0">
+<div class="abs fill" style="background:#032F2D"></div>
+<div class="abs fill kb" style="background:url(img/building2.jpg) center 35%/cover;filter:grayscale(1) contrast(1.2);mix-blend-mode:luminosity;opacity:.35"></div>
+<div class="abs fill" style="background:radial-gradient(circle at 25% 30%,rgba(20,145,138,.55),rgba(2,30,28,.95) 70%)"></div>
+<div class="abs blob" style="left:250px;top:80px;width:700px;height:500px;background:#FEAC24;opacity:.16"></div>
+<div class="abs kick" style="right:120px;top:120px;color:#FEAC24" data-a="up">التقويم الخارجي · الدورة الأولى</div>
+<div class="abs" style="right:112px;top:180px;color:#fff;font-weight:800;font-size:120px;line-height:1.15" data-a="up">نقطة البداية</div>
+<div class="abs" style="right:120px;top:340px;font-size:34px;color:rgba(255,255,255,.82)" data-a="up">خط الأساس الذي بنينا منه الخطة</div>
+<div class="abs row" style="left:110px;top:110px;gap:50px" data-a="zoom">
+ <div><div style="font-weight:800;font-size:190px;line-height:1;color:#fff;text-shadow:0 0 60px rgba(43,179,163,.45)" data-count="66" data-suf="%">66%</div><div style="font-size:30px;font-weight:700;color:#9FE6DC;text-align:center">المتوسطة</div></div>
+ <div><div style="font-weight:800;font-size:190px;line-height:1;color:#FEAC24;text-shadow:0 0 60px rgba(254,172,36,.4)" data-count="69" data-suf="%">69%</div><div style="font-size:30px;font-weight:700;color:#FFD27A;text-align:center">الثانوية</div></div></div>
+<div class="abs" style="right:120px;width:1680px;top:600px;height:40px;border-radius:22px;background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.18)" data-a="fade"></div>
+<div class="abs" style="right:120px;top:600px;height:40px;display:flex;justify-content:flex-start" ><i class="glowbar" data-wpx="1159" style="display:block;height:40px;border-radius:22px;width:1159px;background:linear-gradient(270deg,#2BB3A3,#14918A 55%,#FEAC24);box-shadow:0 0 40px rgba(43,179,163,.6)"></i></div>
+<div class="abs gapseg" style="right:1279px;width:353px;top:594px;height:52px;border:3px dashed #FE7A08;border-radius:26px" data-a="fade"></div>
+<div class="abs" style="right:1056px;width:800px;top:480px;text-align:center;white-space:nowrap" data-a="up"><span style="font-weight:800;font-size:96px;line-height:1;color:#FE7A08">+21</span><span style="font-size:28px;font-weight:700;color:#FFD0A6;margin-right:14px">نقطة تفصلنا عن التميز</span></div>
+<div class="abs" style="right:1379px;top:585px;width:3px;height:70px;background:#7FE0D3" data-a="fade"></div><div class="abs" style="right:1270px;width:220px;top:665px;text-align:center;font-weight:800;font-size:26px;color:#7FE0D3" data-a="fade">التقدم 75%</div><div class="abs" style="right:1631px;top:585px;width:3px;height:70px;background:#FE7A08" data-a="fade"></div><div class="abs" style="right:1522px;width:220px;top:665px;text-align:center;font-weight:800;font-size:26px;color:#FE7A08" data-a="fade">التميز 90%</div>
+<div class="abs" style="right:120px;width:300px;top:665px;font-weight:800;font-size:26px;color:rgba(255,255,255,.6)" data-a="fade">الانطلاق</div>
+<div class="abs" style="right:120px;left:120px;top:780px;display:grid;grid-template-columns:1fr 1fr;gap:28px">
+ <div class="gcard" data-a="up"><div class="gk" style="color:#FFB067">أضعف مجال · أولويتنا الأولى</div><div class="row" style="justify-content:space-between;align-items:center"><div class="gt">التعليم والتعلم</div><div class="gv" style="color:#FFB067">59% <small>|</small> 58.75%</div></div></div>
+ <div class="gcard" data-a="up"><div class="gk" style="color:#7FE0D3">أقوى مجال · نحافظ عليه ونعززه</div><div class="row" style="justify-content:space-between;align-items:center"><div class="gt">البيئة المدرسية</div><div class="gv" style="color:#7FE0D3">81.5% <small>|</small> 81%</div></div></div>
+</div>
+<div class="abs" style="right:120px;bottom:36px;font-size:19px;color:rgba(255,255,255,.55)" data-a="fade">المتوسطة | الثانوية · التقويم الذاتي (85% و90%) تقدير داخلي يحتاج إلى تحقق بالشواهد.</div>
+<div class="grain"></div></section>
+<section class="slide " data-i="5" data-dom="0">
+<div class="abs kick" style="right:120px;top:70px;color:#E8650A" data-a="up">تحليل البيئة الداخلية والخارجية</div>
+<div class="abs h1" style="right:120px;top:108px" data-a="up">SWOT: أين نقف بالضبط</div>
+<div class="abs swgrid" style="left:120px;right:120px;top:270px;bottom:90px"><div class="swc" style="background:#055E5B;color:#fff" data-a="fade"><div class="swt">نقاط القوة</div><ul><li>البيئة المدرسية 81.5% و81% في التقويم الخارجي</li><li>مبادرات قائمة: أثر، صدارة، أولمبياد النخبة، المجلة الرقمية</li><li>انخفاض المخالفات السلوكية</li><li>تجربة متنامية في التحول الرقمي</li></ul></div><div class="swc" style="background:#E8650A;color:#fff" data-a="fade"><div class="swt">نقاط الضعف</div><ul><li>التعليم والتعلم: 59% و58.75%</li><li>تحليل نتائج التقويم 46.75% · تقويم التعلم 49%</li><li>مهارات التفكير العليا: 45% و47%</li><li>القراءة: 54.4% في المستوى المنخفض جدًا</li></ul></div><div class="swc" style="background:#138A7C;color:#fff" data-a="fade"><div class="swt">الفرص</div><ul><li>توظيف المبادرات لقياس تعليمي أصيل</li><li>ربط التوجيه والأسرة بالتدخل المبكر</li><li>بيانات نافس والقدرات والتحصيلي لتوجيه الدعم</li></ul></div><div class="swc" style="background:#FEAC24;color:#0B3B39" data-a="fade"><div class="swt">التهديدات</div><ul><li>فجوة بين التقويم الذاتي والخارجي</li><li>ضعف استجابة بعض أولياء الأمور</li><li>التنافس بين المدارس الأهلية في المخرجات</li></ul></div></div>
+<div class="grain"></div></section>
+<section class="slide " data-i="6" data-dom="0">
+<div class="abs" style="left:0;top:0;bottom:0;width:720px;background:#055E5B"></div>
+<div class="abs kb-wrap" style="left:0;top:0;bottom:0;width:720px"><div class="abs fill kb" style="background:url(img/coord.jpg) center/cover;filter:grayscale(1);mix-blend-mode:luminosity;opacity:.28"></div></div>
+<div class="abs" style="left:0;top:0;bottom:0;width:720px;background:radial-gradient(circle at 40% 45%,rgba(20,145,138,.55),rgba(3,59,56,.92) 75%)"></div>
+<div class="abs blob" style="left:120px;top:200px;width:500px;height:500px;background:#FEAC24;opacity:.25"></div>
+<div class="abs" style="left:0;width:720px;top:150px;text-align:center;font-weight:800;font-size:440px;line-height:1;color:#fff" data-a="zoom"><span data-count="29">29</span></div>
+<div class="abs" style="left:60px;width:600px;top:640px;text-align:center;font-size:38px;font-weight:800;color:#fff;line-height:1.4" data-a="up">برنامجًا ومبادرة</div>
+<div class="abs" style="left:60px;width:600px;top:700px;text-align:center;font-size:26px;color:rgba(255,255,255,.8)" data-a="up">في الخطة التشغيلية 1448هـ للمرحلتين</div>
+<div class="abs row" style="left:60px;width:600px;top:820px;justify-content:center;gap:56px" data-a="up"><div style="text-align:center;color:#fff"><div style="font-weight:800;font-size:76px;line-height:1;color:#9FE6DC">10</div><div style="font-size:22px;opacity:.85">أهداف عامة</div></div><div style="text-align:center;color:#fff"><div style="font-weight:800;font-size:76px;line-height:1;color:#FEAC24">20</div><div style="font-size:22px;opacity:.85">هدفًا تفصيليًا</div></div><div style="text-align:center;color:#fff"><div style="font-weight:800;font-size:76px;line-height:1;color:#FFB067">4</div><div style="font-size:22px;opacity:.85">مبادرات محورية</div></div></div>
+<div class="abs kick" style="right:120px;top:110px;color:#E8650A" data-a="up">من التشخيص إلى الخطة</div>
+<div class="abs h1" style="right:120px;top:150px;width:1040px" data-a="up">خطة تُقاس، لا خطة تُكتب</div>
+<div class="abs lead2" style="right:120px;top:285px;width:1000px" data-a="up">كل فجوة في التقويم تحوّلت إلى سلسلة واضحة، تنتهي بقياس وقرار:</div>
+<div class="abs" style="right:120px;top:380px;width:1000px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px"><div class="cstep" data-a="up"><span>01</span>مؤشر الهيئة</div><div class="cstep" data-a="up"><span>02</span>هدف تفصيلي</div><div class="cstep" data-a="up"><span>03</span>برنامج ومسؤول</div><div class="cstep" data-a="up"><span>04</span>خط أساس ومستهدف</div><div class="cstep" data-a="up"><span>05</span>شاهد معتمد</div><div class="cstep" data-a="up"><span>06</span>قياس وقرار</div></div>
+<div class="abs" style="right:120px;top:660px;width:1000px" data-a="up"><div class="kick" style="color:#055E5B;margin-bottom:12px">المبادرات المحورية</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div class="initv"><b>أثر ATHAR</b><span>التفكير بالدليل</span></div><div class="initv"><b>صدارة</b><span>فجوات المهارات ونافس</span></div><div class="initv"><b>أولمبياد النخبة</b><span>التنافس المعرفي</span></div><div class="initv"><b>مجلة النخبة الرقمية</b><span>الإنتاج المعرفي</span></div></div></div>
+<div class="grain"></div></section>
+<section class="slide dark " data-i="7" data-dom="0"><div class="abs mapgrid"><div class="mpanel" data-go="dom1" data-a="fade"><div class="abs fill" style="background:#04504D"></div>
+<div class="abs fill kb" style="background:url(img/training.jpg) center/cover;filter:grayscale(1) contrast(1.1);mix-blend-mode:luminosity;opacity:.55"></div>
+<div class="abs fill" style="background:linear-gradient(0deg,rgba(2,40,38,.9),rgba(0,0,0,0) 70%)"></div>
+<div class="abs outline" style="right:30px;top:40px;font-size:260px">01</div>
+<div class="abs" style="right:40px;left:30px;bottom:70px;color:#fff"><div class="kick" style="color:#7FE0D3">المجال الأول</div><div style="font-weight:800;font-size:56px;line-height:1.2">الإدارة المدرسية</div><div style="font-size:24px;opacity:.88;margin-top:8px">التخطيط والحوكمة والشراكة</div></div></div><div class="mpanel" data-go="dom2" data-a="fade"><div class="abs fill" style="background:#C24E06"></div>
+<div class="abs fill kb" style="background:url(img/class.jpg) center/cover;filter:grayscale(1) contrast(1.1);mix-blend-mode:luminosity;opacity:.55"></div>
+<div class="abs fill" style="background:linear-gradient(0deg,rgba(150,50,0,.85),rgba(0,0,0,0) 70%)"></div>
+<div class="abs outline" style="right:30px;top:40px;font-size:260px">02</div>
+<div class="abs" style="right:40px;left:30px;bottom:70px;color:#fff"><div class="kick" style="color:#FFD9A8">المجال الثاني</div><div style="font-weight:800;font-size:56px;line-height:1.2">التعليم والتعلم</div><div style="font-size:24px;opacity:.88;margin-top:8px">تدريس نوعي وتقويم بالبيانات</div></div></div><div class="mpanel" data-go="dom3" data-a="fade"><div class="abs fill" style="background:#B57A00"></div>
+<div class="abs fill kb" style="background:url(img/honor.jpg) center/cover;filter:grayscale(1) contrast(1.1);mix-blend-mode:luminosity;opacity:.55"></div>
+<div class="abs fill" style="background:linear-gradient(0deg,rgba(120,75,0,.85),rgba(0,0,0,0) 70%)"></div>
+<div class="abs outline" style="right:30px;top:40px;font-size:260px">03</div>
+<div class="abs" style="right:40px;left:30px;bottom:70px;color:#fff"><div class="kick" style="color:#FFE7B0">المجال الثالث</div><div style="font-weight:800;font-size:56px;line-height:1.2">نواتج التعلم</div><div style="font-size:24px;opacity:.88;margin-top:8px">تحصيل وتطور شخصي يُقاس</div></div></div><div class="mpanel" data-go="dom4" data-a="fade"><div class="abs fill" style="background:#0A7468"></div>
+<div class="abs fill kb" style="background:url(img/evac.jpg) center/cover;filter:grayscale(1) contrast(1.1);mix-blend-mode:luminosity;opacity:.55"></div>
+<div class="abs fill" style="background:linear-gradient(0deg,rgba(4,60,54,.88),rgba(0,0,0,0) 70%)"></div>
+<div class="abs outline" style="right:30px;top:40px;font-size:260px">04</div>
+<div class="abs" style="right:40px;left:30px;bottom:70px;color:#fff"><div class="kick" style="color:#B5F2E8">المجال الرابع</div><div style="font-weight:800;font-size:56px;line-height:1.2">البيئة المدرسية</div><div style="font-size:24px;opacity:.88;margin-top:8px">بيئة آمنة ماديًا ونفسيًا</div></div></div></div><div class="grain"></div></section>
+<section class="slide dark dom1" data-i="8" data-dom="1"><div class="abs fill" style="background:#04504D"></div>
+<div class="abs fill kb" style="background:url(img/training.jpg) center/cover;filter:grayscale(1) contrast(1.15) brightness(1.05);mix-blend-mode:luminosity;opacity:.6"></div>
+<div class="abs fill" style="background:radial-gradient(circle at 30% 50%,rgba(20,145,138,.55),rgba(2,40,38,.9) 75%);mix-blend-mode:multiply"></div>
+<div class="abs fill" style="background:linear-gradient(270deg,rgba(0,0,0,.45),rgba(0,0,0,.05) 60%,transparent)"></div>
+<div class="abs outline big" style="left:60px;top:-130px">01</div>
+<div class="abs kick" style="right:120px;top:300px;color:#7FE0D3" data-a="up">المجال الأول</div>
+<div class="abs mega2" style="right:112px;top:345px;color:#fff" data-a="up">الإدارة المدرسية</div>
+<div class="abs" style="right:120px;top:560px;width:1000px" data-a="up"><div class="row" style="gap:12px;flex-wrap:wrap"><span class="pill glass">التخطيط والتطوير المؤسسي</span><span class="pill glass">قيادة عمليات التعليم والتعلم</span><span class="pill glass">المجتمع المدرسي والشراكة</span><span class="pill glass">الحوكمة وإدارة الموارد والمخاطر</span></div></div>
+<div class="grain"></div></section>
+<section class="slide " data-i="9" data-dom="1">
+<div class="abs blob" style="left:-200px;top:-200px;width:900px;height:900px;background:#2BB3A3;opacity:.16"></div>
+<img class="abs doc" src="img/doc2.png" style="left:110px;top:200px;height:700px;transform:rotate(-8deg)" data-a="up">
+<img class="abs doc" src="img/doc3.png" style="left:470px;top:200px;height:700px;transform:rotate(7deg)" data-a="up">
+<img class="abs doc" src="img/doc1.png" style="left:270px;top:150px;height:760px" data-a="up">
+<div class="abs" style="left:150px;top:950px;font-size:20px;color:#5F716E" data-a="fade">صفحات حقيقية من سجل متابعة الخطة التشغيلية 1448هـ</div>
+<div class="dchip abs" style="right:120px;top:90px" data-a="up"><i style="background:#055E5B"></i>المجال الأول · الإدارة المدرسية</div>
+<div class="abs h1" style="right:120px;top:140px" data-a="up">لا إنجاز بلا شاهد</div>
+<div class="abs" style="right:120px;top:290px;width:860px">
+<div class="steprow" data-a="up"><span class="sn">04</span><div><div class="st">التكليف بتفعيل البرنامج</div><div class="ss">مدير المدرسة · عند البدء</div></div></div><div class="steprow" data-a="up"><span class="sn">01</span><div><div class="st">بطاقة المتابعة الدورية</div><div class="ss">شهريًا لكل برنامج</div></div></div><div class="steprow" data-a="up"><span class="sn">02</span><div><div class="st">تقرير الإنجاز وقياس الأثر</div><div class="ss">نهاية كل فصل</div></div></div></div>
+<div class="abs row" style="right:120px;top:745px;gap:14px" data-a="up"><span class="pill solid" style="background:#138A7C">حتى 5% ← دعم وتوجيه</span><span class="pill solid" style="background:#B97F00">6–15% ← مساءلة</span><span class="pill solid" style="background:#D64545">أكثر من 15% ← معالجة</span></div>
+<div class="abs quote" style="right:120px;top:850px;width:860px" data-a="up">«لا تُعلَّم حالة مكتمل إلا بشاهد مرفق، ولا تُكتب نتيجة لم تُقَس.»</div>
+<div class="grain"></div></section>
+<section class="slide " data-i="10" data-dom="1">
+<div class="abs blob" style="left:-200px;bottom:-300px;width:900px;height:900px;background:#FEAC24;opacity:.16"></div>
+<div class="abs laptop" style="left:100px;top:230px;width:1000px" data-a="zoom"><div class="scr" style="background-image:url(img/p_01-nokhba-admin.jpg)"></div><div class="base"></div></div>
+<div class="abs phone" style="left:930px;top:470px;width:230px" data-a="zoom"><div class="scr" style="background-image:url(img/p_02-control-02-dashboard.jpg);background-position:right top"></div></div>
+<div class="abs" style="left:120px;top:900px;font-size:20px;color:#5F716E" data-a="fade">منصة النخبة للإدارة والتميز المؤسسي · كنترول نخبة الشمال</div>
+<div class="dchip abs" style="right:120px;top:90px" data-a="up"><i style="background:#055E5B"></i>المجال الأول · الإدارة المدرسية</div>
+<div class="abs h1" style="right:120px;top:140px;width:640px;font-size:76px" data-a="up">قيادة رقمية وشراكة مجتمعية</div>
+<div class="abs" style="right:120px;top:400px;width:640px">
+<div class="li" data-a="up"><b>لوحة قيادة مؤشرات التميز</b><span>تحديث شهري لعشرة مؤشرات بقرار ومسؤول وشاهد</span></div><div class="li" data-a="up"><b>مجالس أولياء الأمور والتطوع</b><span>مستهدف حضور 60%، و50% من الطلاب بساعات تطوع</span></div><div class="li" data-a="up"><b>صوت الطالب والأسرة</b><span>قياس الرضا وربطه بقرارات تحسين متابعة</span></div><div class="li" data-a="up"><b>الرخصة المهنية والتطوير الموجّه</b><span>خطة دعم فردية وتطوير مبني على الاحتياج</span></div></div>
+<div class="grain"></div></section>
+<section class="slide dark dom2" data-i="11" data-dom="2"><div class="abs fill" style="background:#C24E06"></div>
+<div class="abs fill kb" style="background:url(img/class.jpg) center/cover;filter:grayscale(1) contrast(1.15) brightness(1.05);mix-blend-mode:luminosity;opacity:.6"></div>
+<div class="abs fill" style="background:radial-gradient(circle at 30% 50%,rgba(255,150,60,.55),rgba(150,50,0,.85) 75%);mix-blend-mode:multiply"></div>
+<div class="abs fill" style="background:linear-gradient(270deg,rgba(0,0,0,.45),rgba(0,0,0,.05) 60%,transparent)"></div>
+<div class="abs outline big" style="left:60px;top:-130px">02</div>
+<div class="abs kick" style="right:120px;top:300px;color:#FFD9A8" data-a="up">المجال الثاني</div>
+<div class="abs mega2" style="right:112px;top:345px;color:#fff" data-a="up">التعليم والتعلم</div>
+<div class="abs" style="right:120px;top:560px;width:1000px" data-a="up"><div class="row" style="gap:12px;flex-wrap:wrap"><span class="pill glass">بناء خبرات التعلم</span><span class="pill glass">الممارسات التدريسية والتعلم النشط</span><span class="pill glass">تقويم التعلم وتحليل نتائجه</span><span class="pill glass">التقنية في دعم التعلم</span></div></div>
+<div class="abs row" style="right:120px;top:760px;gap:16px" data-a="up"><div class="glass gbox"><div style="font-weight:800;font-size:64px;line-height:1">59%</div><div style="font-size:22px;opacity:.9">المتوسطة</div></div><div class="glass gbox"><div style="font-weight:800;font-size:64px;line-height:1">58.75%</div><div style="font-size:22px;opacity:.9">الثانوية</div></div><div style="align-self:center;font-size:28px;color:#FFE7CC;font-weight:700;margin-right:10px">أضعف مجالاتنا… فجعلناه أولويتنا الأولى</div></div><div class="grain"></div></section>
+<section class="slide " data-i="12" data-dom="2">
+<div class="dchip abs" style="right:120px;top:80px" data-a="up"><i style="background:#E8650A"></i>المجال الثاني · التعليم والتعلم</div>
+<div class="abs h1" style="right:120px;top:125px" data-a="up">من الفجوة إلى الفعل</div>
+<div class="abs row" style="right:120px;top:255px;gap:44px">
+<div data-a="up"><div style="font-weight:800;font-size:96px;line-height:1;color:#E8650A" data-count="45" data-dec="0" data-suf="%">45%</div><div style="font-size:26px;color:#2E4442;font-weight:700">مهارات التفكير العليا</div></div><div data-a="up"><div style="font-weight:800;font-size:96px;line-height:1;color:#E8650A" data-count="46.75" data-dec="2" data-suf="%">46.75%</div><div style="font-size:26px;color:#2E4442;font-weight:700">تحليل نتائج التقويم</div></div><div data-a="up"><div style="font-weight:800;font-size:96px;line-height:1;color:#E8650A" data-count="49" data-dec="0" data-suf="%">49%</div><div style="font-size:26px;color:#2E4442;font-weight:700">تقويم التعلم</div></div></div>
+<div class="abs" style="right:120px;top:440px;width:760px">
+<div class="kick" style="color:#055E5B;margin-bottom:4px" data-a="up">ماذا فعلنا</div>
+<div class="li sm" data-a="up"><b>حقيبة التعلم النشط والتقويم</b><span>لمعلمي المرحلتين: استراتيجيات وأدوات تغذية راجعة</span></div><div class="li sm" data-a="up"><b>مجتمعات تعلم مبنية على الدليل</b><span>قرارات تعليمية من نتائج الطلبة</span></div><div class="li sm" data-a="up"><b>تحسين اللغة الإنجليزية</b><span>أضعف مادة في 4 صفوف</span></div><div class="li sm" data-a="up"><b>مهرجان العلوم والابتكار</b><span>تعلم تطبيقي قائم على التجريب</span></div><div class="li sm" data-a="up"><b>مجلة النخبة الرقمية</b><span>كتابة وبحث وإنتاج طلابي</span></div></div>
+<div class="abs photo" style="left:120px;top:110px;width:820px;height:520px" data-a="fade"><div class="abs fill kb" style="background:url(img/class.jpg) center/cover"></div></div>
+<div class="abs photo" style="left:120px;top:660px;width:400px;height:300px" data-a="fade"><div class="abs fill" style="background:url(img/chem2.jpg) center/cover"></div></div>
+<div class="abs photo" style="left:540px;top:660px;width:400px;height:300px" data-a="fade"><div class="abs fill" style="background:url(img/group1.jpg) center/cover"></div></div>
+<div class="abs" style="left:120px;top:975px;font-size:19px;color:#5F716E" data-a="fade">من داخل فصولنا ومعاملنا</div>
+<div class="grain"></div></section>
+<section class="slide " data-i="13" data-dom="2">
+<div class="abs blob" style="right:-250px;top:-250px;width:800px;height:800px;background:#FE7A08;opacity:.12"></div>
+<div class="dchip abs" style="right:120px;top:80px" data-a="up"><i style="background:#E8650A"></i>المجال الثاني · التعليم والتعلم</div>
+<div class="abs h1" style="right:120px;top:125px" data-a="up">كل صف له تشخيص وخطة</div>
+<div class="abs lead2" style="right:120px;top:255px" data-a="up">اختبار الفترة الأولى 1448هـ — تقويم مبني على البيانات</div>
+<div class="abs" style="left:120px;right:120px;top:350px"><table class="tbl"><thead><tr><th>الصف</th><th>المختبرون</th><th>متوسط المواد</th><th>أضعف المواد</th><th>علاجي</th><th>إثرائي</th></tr></thead><tbody><tr data-a="up"><td>الأول المتوسط</td><td>80</td><td>89.2%</td><td>الإنجليزية 74.7% · العلوم 78.3%</td><td>34</td><td>370</td></tr><tr data-a="up"><td>الثاني المتوسط</td><td>90</td><td>92.1%</td><td>الإنجليزية 84.6%</td><td>17</td><td>491</td></tr><tr data-a="up"><td>الثالث المتوسط</td><td>66</td><td>86.3%</td><td>الرياضيات 70.5% · لغتي 72.1%</td><td>48</td><td>280</td></tr><tr data-a="up"><td>الأول الثانوي</td><td>92</td><td>81.3%</td><td>الإنجليزية 74.6% · الرياضيات 77%</td><td>94</td><td>305</td></tr><tr data-a="up"><td>الثاني الثانوي</td><td>90</td><td>81.3%</td><td>الإنجليزية 74.1% · الكيمياء 78.6%</td><td>102</td><td>328</td></tr><tr data-a="up"><td>الثالث الثانوي</td><td>70</td><td>69.5%</td><td>الرياضيات 60.6% · علم الأرض 65%</td><td>124</td><td>136</td></tr></tbody></table></div>
+<div class="abs row chain" style="left:120px;right:120px;bottom:90px"><div class="chv o" data-a="up"><span>اختبار</span></div><div class="chv o" data-a="up"><span>تحليل لكل مادة</span></div><div class="chv o" data-a="up"><span>خطط علاجية وإثرائية</span></div><div class="chv o last" data-a="up"><span>إعادة قياس بعد 4 أسابيع</span></div></div>
+<div class="grain"></div></section>
+<section class="slide " data-i="14" data-dom="2">
+<div class="abs blob" style="left:-200px;top:-200px;width:900px;height:900px;background:#FE7A08;opacity:.14"></div>
+<div class="abs laptop" style="left:90px;top:250px;width:900px" data-a="zoom"><div class="scr" style="background-image:url(img/p_08-athar.jpg)"></div><div class="base"></div></div>
+<div class="abs photo" style="left:760px;top:560px;width:360px;height:250px;border:8px solid #fff" data-a="zoom"><div class="abs fill" style="background:url(img/teacher1.jpg) center/cover"></div></div>
+<div class="dchip abs" style="right:120px;top:90px" data-a="up"><i style="background:#E8650A"></i>المجال الثاني · التعليم والتعلم</div>
+<div class="abs h1" style="right:120px;top:140px;width:1000px;font-size:76px" data-a="up">«أثر ATHAR»: تفكير بالدليل</div>
+<div class="abs lead2" style="right:120px;top:280px;width:680px" data-a="up">سبع ألعاب تفكير تنافسية، منها «الحقيقة أم الرأي» و«تحدي الـ60 ثانية»؛ لمعالجة ضعف مؤشر التفكير العليا.</div>
+<div class="abs" style="right:120px;top:470px;width:680px" data-a="up">
+ <div class="hbar"><span class="hl">قبل</span><i style="background:#B8C7C4" data-w="68.03"></i><b>68.03%</b></div>
+ <div class="hbar"><span class="hl">بعد</span><i style="background:#055E5B" data-w="85.32"></i><b style="color:#055E5B">85.32%</b></div></div>
+<div class="abs" style="right:120px;top:690px" data-a="zoom"><div style="font-weight:800;font-size:150px;line-height:1;color:#E8650A">+<span data-count="17.29" data-dec="2">17.29</span></div><div style="font-size:28px;font-weight:700;color:#0B3B39">نقطة تحسن · 126 طالبًا أكملوا القياسين</div><div style="font-size:22px;color:#5F716E;margin-top:6px">أعلى تحسن: اختيار الأدلة (+28.2)</div></div>
+<div class="grain"></div></section>
+<section class="slide dark dom3" data-i="15" data-dom="3"><div class="abs fill" style="background:#B57A00"></div>
+<div class="abs fill kb" style="background:url(img/honor.jpg) center 30%/cover;filter:grayscale(1) contrast(1.15) brightness(1.05);mix-blend-mode:luminosity;opacity:.6"></div>
+<div class="abs fill" style="background:radial-gradient(circle at 30% 50%,rgba(255,200,80,.55),rgba(120,75,0,.85) 75%);mix-blend-mode:multiply"></div>
+<div class="abs fill" style="background:linear-gradient(270deg,rgba(0,0,0,.45),rgba(0,0,0,.05) 60%,transparent)"></div>
+<div class="abs outline big" style="left:60px;top:-130px">03</div>
+<div class="abs kick" style="right:120px;top:300px;color:#FFE7B0" data-a="up">المجال الثالث</div>
+<div class="abs mega2" style="right:112px;top:345px;color:#fff" data-a="up">نواتج التعلم</div>
+<div class="abs" style="right:120px;top:560px;width:1000px" data-a="up"><div class="row" style="gap:12px;flex-wrap:wrap"><span class="pill glass">التحصيل في الاختبارات الوطنية</span><span class="pill glass">القراءة والرياضيات والعلوم</span><span class="pill glass">جاهزية القدرات والتحصيلي</span><span class="pill glass">التطور الشخصي والإنجاز</span></div></div>
+<div class="grain"></div></section>
+<section class="slide " data-i="16" data-dom="3">
+<div class="abs kb-wrap" style="left:0;top:0;bottom:0;width:620px"><div class="abs fill kb" style="background:url(img/honor.jpg) 40% center/cover"></div></div>
+<div class="abs" style="left:0;top:0;bottom:0;width:620px;background:linear-gradient(90deg,rgba(254,250,238,0) 55%,#FEFAEE 100%)"></div>
+<div class="dchip abs" style="right:120px;top:70px" data-a="up"><i style="background:#B97F00"></i>المجال الثالث · نواتج التعلم</div>
+<div class="abs h1" style="right:120px;top:110px;font-size:66px" data-a="up">نافس 1447هـ: قفزة في الرياضيات والعلوم</div>
+<div class="abs" style="right:120px;top:230px;width:1120px"><div class="subj" data-a="up"><div class="row" style="align-items:baseline;gap:24px"><div style="font-weight:800;font-size:40px;color:#0B3B39;width:200px">الرياضيات</div><div style="font-weight:800;font-size:84px;line-height:1;color:#055E5B"><span data-count="52.2" data-dec="1">52.2</span>%</div></div>
+<div class="hbar sm"><span class="hl">2026</span><i style="background:#055E5B" data-w="52.2"></i><b>52.2%</b></div>
+<div class="hbar sm"><span class="hl">2025</span><i style="background:#86B7B3" data-w="24.6"></i><b>24.6%</b></div>
+<div class="hbar sm"><span class="hl">المملكة</span><i style="background:#FE7A08" data-w="23.8"></i><b>23.8%</b></div></div><div class="subj" data-a="up"><div class="row" style="align-items:baseline;gap:24px"><div style="font-weight:800;font-size:40px;color:#0B3B39;width:200px">العلوم</div><div style="font-weight:800;font-size:84px;line-height:1;color:#055E5B"><span data-count="65.2" data-dec="1">65.2</span>%</div></div>
+<div class="hbar sm"><span class="hl">2026</span><i style="background:#055E5B" data-w="65.2"></i><b>65.2%</b></div>
+<div class="hbar sm"><span class="hl">2025</span><i style="background:#86B7B3" data-w="35.4"></i><b>35.4%</b></div>
+<div class="hbar sm"><span class="hl">المملكة</span><i style="background:#FE7A08" data-w="42.5"></i><b>42.5%</b></div></div><div class="subj" data-a="up"><div class="row" style="align-items:baseline;gap:24px"><div style="font-weight:800;font-size:40px;color:#0B3B39;width:200px">القراءة</div><div style="font-weight:800;font-size:84px;line-height:1;color:#E8650A"><span data-count="28.3" data-dec="1">28.3</span>%</div></div>
+<div class="hbar sm"><span class="hl">2026</span><i style="background:#E8650A" data-w="28.3"></i><b>28.3%</b></div>
+<div class="hbar sm"><span class="hl">2025</span><i style="background:#86B7B3" data-w="26.2"></i><b>26.2%</b></div>
+<div class="hbar sm"><span class="hl">المملكة</span><i style="background:#FE7A08" data-w="23.9"></i><b>23.9%</b></div></div></div>
+<div class="abs note" style="right:120px;bottom:60px;width:1120px" data-a="fade">نسبة من اجتازوا الحد الأدنى للإتقان · الثالث المتوسط (46 مختبرًا من 59). القراءة أعلى من المملكة، والأولوية مستمرة: 54.4% في المستوى المنخفض جدًا.</div>
+<div class="grain"></div></section>
+<section class="slide dark " data-i="17" data-dom="3">
+<div class="abs" style="right:0;top:0;bottom:0;width:960px;background:#055E5B"></div>
+<div class="abs" style="left:0;top:0;bottom:0;width:960px;background:#FEAC24"></div>
+<div class="abs blob" style="right:200px;top:-200px;width:700px;height:700px;background:#2BB3A3;opacity:.35"></div>
+<div class="abs blob" style="left:100px;bottom:-300px;width:700px;height:700px;background:#fff;opacity:.35"></div>
+<div class="abs" style="right:120px;top:120px;width:720px;color:#fff">
+ <div class="kick" style="color:#9FE6DC" data-a="up">القدرات العامة (علمي) · 1447هـ</div>
+ <div style="font-weight:800;font-size:250px;line-height:1.05" data-a="zoom"><span data-count="70.3" data-dec="1">70.3</span></div>
+ <div style="font-size:30px;opacity:.92" data-a="up">متوسط المدرسة · +2.47 عن العام السابق · 183 مختبرًا</div>
+ <div class="row" style="gap:28px;margin-top:60px" data-a="up"><div class="medal" style="border-color:#FEAC24"><b>5</b><span>من 39 في الإدارة</span></div><div style="font-size:34px;font-weight:700;align-self:center;width:380px;line-height:1.4">أعلى من 82.93% من مدارس المملكة</div></div></div>
+<div class="abs" style="left:120px;top:120px;width:720px;color:#0B3B39;text-align:right">
+ <div class="kick" style="color:#7A5200" data-a="up">التحصيلي (علمي) · 1447هـ</div>
+ <div style="font-weight:800;font-size:250px;line-height:1.05" data-a="zoom"><span data-count="62.7" data-dec="1">62.7</span></div>
+ <div style="font-size:30px" data-a="up">متوسط المدرسة · +0.57 عن العام السابق · 172 مختبرًا</div>
+ <div class="row" style="gap:28px;margin-top:60px" data-a="up"><div class="medal" style="border-color:#055E5B;color:#0B3B39"><b>6</b><span>من 39 في الإدارة</span></div><div style="font-size:34px;font-weight:700;align-self:center;width:380px;line-height:1.4">أعلى من 65.27% من مدارس المملكة</div></div></div>
+<div class="grain"></div></section>
+<section class="slide " data-i="18" data-dom="3">
+<div class="abs blob" style="right:-200px;top:-250px;width:900px;height:900px;background:#FEAC24;opacity:.2"></div>
+<div class="dchip abs" style="right:120px;top:80px" data-a="up"><i style="background:#B97F00"></i>المجال الثالث · نواتج التعلم</div>
+<div class="abs h1" style="right:120px;top:125px" data-a="up">منصات صنعناها لرفع النواتج</div>
+<div class="abs laptop" style="right:120px;top:290px;width:780px" data-a="zoom"><div class="scr" style="background-image:url(img/p_07-sadara.jpg)"></div><div class="base"></div></div>
+<div class="abs laptop" style="left:120px;top:290px;width:780px" data-a="zoom"><div class="scr" style="background-image:url(img/p_06-qudrati.jpg)"></div><div class="base"></div></div>
+<div class="abs" style="right:120px;top:830px;width:780px" data-a="up"><div class="row" style="align-items:baseline;gap:20px"><b style="font-size:44px;color:#055E5B">صدارة</b><span style="font-weight:800;font-size:72px;color:#E8650A">+25.5</span><span style="font-size:24px;color:#2E4442">نقطة (56% ← 82%)</span></div><div style="font-size:21px;color:#5F716E">الثالث المتوسط · مهارات وثيقة نواتج التعلم 2026 · مؤشر مبكر على 37 طالبًا</div></div>
+<div class="abs" style="left:120px;top:830px;width:780px" data-a="up"><div class="row" style="align-items:baseline;gap:20px"><b style="font-size:44px;color:#055E5B">قدراتي</b><span style="font-weight:800;font-size:72px;color:#E8650A" data-count="5530" data-sep="1">5,530</span><span style="font-size:24px;color:#2E4442">سؤالًا</span></div><div style="font-size:21px;color:#5F716E">الثانوية · 3,030 كمي و2,500 لفظي · منصة خاصة بالمدرسة وغير تجارية</div></div>
+<div class="grain"></div></section>
+<section class="slide dark bg-ink" data-i="19" data-dom="3">
+<div class="abs bento" style="inset:40px">
+ <div class="bt1 photo" data-a="fade"><div class="abs fill kb" style="background:url(img/honor.jpg) center 30%/cover"></div><div class="abs fill" style="background:linear-gradient(0deg,rgba(3,40,38,.92),rgba(3,40,38,0) 55%)"></div>
+  <div class="abs" style="right:60px;left:60px;bottom:60px;color:#fff"><div class="kick" style="color:#FEAC24">نواتج التعلم · التطور الشخصي</div><div style="font-weight:800;font-size:110px;line-height:1.15">إنجاز يُرى</div><div style="font-size:28px;opacity:.9">حفل تكريم الطلبة الفائزين في البرامج والمسابقات 2026</div><div class="row" style="gap:10px;margin-top:22px;flex-wrap:wrap"><span class="pill glass sm">أولمبياد النخبة</span><span class="pill glass sm">اقرأ وارتقِ ورتّل</span><span class="pill glass sm">إنجازي: ملف إنجاز لكل طالب</span></div></div></div>
+ <div class="bt2 photo" data-a="fade"><div class="abs fill" style="background:url(img/honor2.jpg) center 25%/cover"></div><span class="cap">تكريم المتميزين في الطابور</span></div>
+ <div class="bt3 photo" data-a="fade"><div class="abs fill" style="background:url(img/sport1.jpg) center/cover"></div><span class="cap">النشاط البدني</span></div>
+ <div class="bt4 photo" data-a="fade"><div class="abs fill" style="background:url(img/lab1.jpg) center 30%/cover"></div><span class="cap">التجارب العلمية</span></div>
+ <div class="bt5 photo" data-a="fade"><div class="abs fill" style="background:url(img/group2.jpg) center/cover"></div><span class="cap">التعلم التعاوني</span></div>
+</div>
+<div class="grain"></div></section>
+<section class="slide dark dom4" data-i="20" data-dom="4"><div class="abs fill" style="background:#0A7468"></div>
+<div class="abs fill kb" style="background:url(img/evac.jpg) center/cover;filter:grayscale(1) contrast(1.15) brightness(1.05);mix-blend-mode:luminosity;opacity:.6"></div>
+<div class="abs fill" style="background:radial-gradient(circle at 30% 50%,rgba(70,211,193,.5),rgba(4,60,54,.88) 75%);mix-blend-mode:multiply"></div>
+<div class="abs fill" style="background:linear-gradient(270deg,rgba(0,0,0,.45),rgba(0,0,0,.05) 60%,transparent)"></div>
+<div class="abs outline big" style="left:60px;top:-130px">04</div>
+<div class="abs kick" style="right:120px;top:300px;color:#B5F2E8" data-a="up">المجال الرابع</div>
+<div class="abs mega2" style="right:112px;top:345px;color:#fff" data-a="up">البيئة المدرسية</div>
+<div class="abs" style="right:120px;top:560px;width:1000px" data-a="up"><div class="row" style="gap:12px;flex-wrap:wrap"><span class="pill glass">المبنى المدرسي والمرافق</span><span class="pill glass">الأمن والسلامة والطوارئ</span><span class="pill glass">المناخ الآمن نفسيًا واجتماعيًا</span><span class="pill glass">الانضباط والسلوك والقيم</span></div></div>
+<div class="abs row" style="right:120px;top:760px;gap:16px" data-a="up"><div class="glass gbox"><div style="font-weight:800;font-size:64px;line-height:1">81.5%</div><div style="font-size:22px;opacity:.9">المتوسطة</div></div><div class="glass gbox"><div style="font-weight:800;font-size:64px;line-height:1">81%</div><div style="font-size:22px;opacity:.9">الثانوية</div></div><div style="align-self:center;font-size:28px;color:#D9FFF8;font-weight:700;margin-right:10px">أقوى مجالاتنا… نحافظ عليه ونعززه</div></div><div class="grain"></div></section>
+<section class="slide " data-i="21" data-dom="4">
+<div class="abs photo" style="left:100px;top:100px;width:1000px;height:600px" data-a="fade"><div class="abs fill kb" style="background:url(img/civil.jpg) center/cover"></div><span class="cap">فرضية الدفاع المدني</span></div>
+<div class="abs photo" style="left:100px;top:730px;width:485px;height:260px" data-a="fade"><div class="abs fill" style="background:url(img/evac.jpg) center/cover"></div><span class="cap">إخلاء الطلاب</span></div>
+<div class="abs photo" style="left:615px;top:730px;width:485px;height:260px" data-a="fade"><div class="abs fill" style="background:url(img/p_10-exit.jpg) top/cover"></div><span class="cap">الخروج الآمن إلكترونيًا</span></div>
+<div class="dchip abs" style="right:120px;top:100px" data-a="up"><i style="background:#138A7C"></i>المجال الرابع · البيئة المدرسية</div>
+<div class="abs h1" style="right:120px;top:145px;width:620px;font-size:76px" data-a="up">جاهزية حقيقية لا تغطية إعلامية</div>
+<div class="abs" style="right:120px;top:420px;width:620px">
+<div class="li" data-a="up"><b>مخطط إخلاء وتجربة منفذة</b><span>المتوسط بالدور الأرضي والثانوي بالدور الأول</span></div><div class="li" data-a="up"><b>جاهزية البيئة والسلامة</b><span>فحص وتهيئة المرافق وإجراءات الاستجابة</span></div><div class="li" data-a="up"><b>إدارة المخاطر واستمرارية التعلم</b><span>جاهزية الطوارئ واستمرار التعليم</span></div><div class="li" data-a="up"><b>الخروج الآمن للطلاب</b><span>طلب من جوال ولي الأمر وإشعار واتساب</span></div></div>
+<div class="grain"></div></section>
+<section class="slide " data-i="22" data-dom="4">
+<div class="abs kb-wrap" style="left:0;top:0;bottom:0;width:900px"><div class="abs fill kb" style="background:url(img/field.jpg) center/cover"></div></div>
+<div class="abs" style="left:0;top:0;bottom:0;width:900px;background:linear-gradient(90deg,rgba(254,250,238,0) 50%,#FEFAEE 100%)"></div>
+<div class="dchip abs" style="right:120px;top:100px" data-a="up"><i style="background:#138A7C"></i>المجال الرابع · البيئة المدرسية</div>
+<div class="abs h1" style="right:120px;top:145px;width:1000px;font-size:70px" data-a="up">بيئة آمنة نفسيًا وداعمة للقيم</div>
+<div class="abs" style="right:120px;top:300px;width:880px"><div class="bigli" data-a="up"><span>01</span>حماية المتعلم وحقوقه</div><div class="bigli" data-a="up"><span>02</span>تدخل مبكر في الغياب خلال 5 أيام</div><div class="bigli" data-a="up"><span>03</span>القيم والهوية بالممارسة</div><div class="bigli" data-a="up"><span>04</span>كيمياء الوطن</div><div class="bigli" data-a="up"><span>05</span>الوعي الرقمي والحوار المسؤول</div><div class="bigli" data-a="up"><span>06</span>أثر: الوقاية من التنمر الإلكتروني</div></div>
+<div class="abs pill solid" style="right:120px;bottom:90px;background:#138A7C;font-size:24px" data-a="up">انخفاض المخالفات السلوكية = بيئة تعلم مستقرة</div>
+<div class="grain"></div></section>
+<section class="slide " data-i="23" data-dom="0">
+<div class="abs blob" style="left:-200px;top:-300px;width:900px;height:900px;background:#2BB3A3;opacity:.18"></div>
+<div class="abs blob" style="right:-200px;bottom:-300px;width:900px;height:900px;background:#FEAC24;opacity:.18"></div>
+<div class="abs kick" style="right:120px;top:70px;color:#E8650A" data-a="up">التحول الرقمي يخدم المجالات الأربعة</div>
+<div class="abs h1" style="right:120px;top:108px;font-size:72px" data-a="up">«مدرستنا رقمية»: <span data-count="11">11</span> منصة صُنعت داخل المدرسة</div>
+<div class="abs" style="left:120px;bottom:40px;font-size:22px;color:#055E5B;font-weight:700" data-a="fade">ومعها: بوابة المعلمين · منصة الواجبات والخطط الأسبوعية</div>
+<div class="abs pgrid" style="left:120px;right:120px;top:240px;bottom:100px"><div class="ptile" data-a="zoom"><div class="pimg" style="background-image:url(img/p_01-nokhba-admin.jpg)"></div><div class="pl"><i style="background:#055E5B"></i>منصة النخبة للإدارة والتميز المؤسسي</div></div><div class="ptile" data-a="zoom"><div class="pimg" style="background-image:url(img/p_02-control-02-dashboard.jpg)"></div><div class="pl"><i style="background:#055E5B"></i>كنترول نخبة الشمال</div></div><div class="ptile" data-a="zoom"><div class="pimg" style="background-image:url(img/p_05-injazi.jpg)"></div><div class="pl"><i style="background:#E8650A"></i>إنجازي</div></div><div class="ptile" data-a="zoom"><div class="pimg" style="background-image:url(img/p_06-qudrati.jpg)"></div><div class="pl"><i style="background:#B97F00"></i>قدراتي</div></div><div class="ptile" data-a="zoom"><div class="pimg" style="background-image:url(img/p_07-sadara.jpg)"></div><div class="pl"><i style="background:#B97F00"></i>صدارة</div></div><div class="ptile" data-a="zoom"><div class="pimg" style="background-image:url(img/p_08-athar.jpg)"></div><div class="pl"><i style="background:#B97F00"></i>أثر | تحدي العقول</div></div><div class="ptile" data-a="zoom"><div class="pimg" style="background-image:url(img/p_09-olympiad.jpg)"></div><div class="pl"><i style="background:#B97F00"></i>أولمبياد النخبة</div></div><div class="ptile" data-a="zoom"><div class="pimg" style="background-image:url(img/p_10-exit.jpg)"></div><div class="pl"><i style="background:#138A7C"></i>الخروج والاستئذان</div></div><div class="ptile" data-a="zoom"><div class="pimg" style="background-image:url(img/p_11-magazine.jpg)"></div><div class="pl"><i style="background:#138A7C"></i>مجلة الأنشطة المدرسية</div></div></div>
+<div class="grain"></div></section>
+<section class="slide " data-i="24" data-dom="0">
+<div class="abs blob" style="left:-200px;top:-200px;width:900px;height:900px;background:#FEAC24;opacity:.16"></div>
+<div class="abs kick" style="right:120px;top:120px;color:#E8650A" data-a="up">مبنية على الفجوات نفسها</div>
+<div class="abs h1" style="right:120px;top:160px" data-a="up">ماذا بعد؟</div>
+<div class="abs kb-wrap" style="left:0;right:0;bottom:0;height:380px"><div class="abs fill kb" style="background:url(img/meet2.jpg) center 40%/cover"></div></div>
+<div class="abs" style="left:0;right:0;bottom:0;height:380px;background:linear-gradient(180deg,#FEFAEE 0%,rgba(254,250,238,.55) 45%,rgba(254,250,238,.15) 100%)"></div>
+<div class="abs" style="left:120px;right:120px;top:400px;height:6px;border-radius:3px;background:linear-gradient(270deg,#055E5B,#FEAC24,#FE7A08);opacity:.6" data-a="fade"></div>
+<div class="abs row" style="left:120px;right:120px;top:300px;justify-content:space-between">
+<div class="nx" data-a="up"><div class="nxn" style="color:#055E5B">01</div><div class="nxd" style="background:#055E5B"></div><div class="nxt">توسيع «أثر» للثانوية</div><div class="nxs">التفكير بالدليل في المرحلتين</div></div><div class="nx" data-a="up"><div class="nxn" style="color:#E8650A">02</div><div class="nxd" style="background:#E8650A"></div><div class="nxt">القراءة أولًا</div><div class="nxs">خفض المستوى المنخفض جدًا (54.4%)</div></div><div class="nx" data-a="up"><div class="nxn" style="color:#055E5B">03</div><div class="nxd" style="background:#055E5B"></div><div class="nxt">القدرات والتحصيلي</div><div class="nxs">محاكاة متكافئة · منصة «تحصيلي» قيد الإعداد</div></div><div class="nx" data-a="up"><div class="nxn" style="color:#E8650A">04</div><div class="nxd" style="background:#E8650A"></div><div class="nxt">اللغة الإنجليزية</div><div class="nxs">أضعف مادة في 4 صفوف · «طلاقة» و«خطوتي» قيد الإعداد</div></div><div class="nx" data-a="up"><div class="nxn" style="color:#055E5B">05</div><div class="nxd" style="background:#055E5B"></div><div class="nxt">لوحة مؤشرات التميز</div><div class="nxs">تحديث شهري لعشرة مؤشرات</div></div></div>
+<div class="grain"></div></section>
+<section class="slide dark " data-i="25" data-dom="0">
+<div class="abs fill kb" style="background:url(img/meet3.jpg) center/cover"></div>
+<div class="abs fill" style="background:radial-gradient(ellipse at 50% 50%,rgba(4,58,56,.72),rgba(3,35,33,.95) 75%)"></div>
+<img class="abs" src="img/logo.png" style="left:50%;top:150px;width:240px;margin-left:-120px" data-a="zoom">
+<div class="abs" style="left:0;right:0;top:400px;text-align:center;font-weight:800;font-size:130px;color:#fff;line-height:1.2" data-a="up">النخبة ليست مجرد مدرسة</div>
+<div class="abs" style="left:0;right:0;top:600px;text-align:center;font-weight:800;font-size:64px;color:#FEAC24" data-a="up">شكرًا لكم</div>
+<div class="abs" style="left:0;right:0;bottom:120px;text-align:center;font-size:26px;color:rgba(255,255,255,.8)" data-a="fade">متوسطة وثانوية نخبة الشمال الأهلية · رفحاء</div>
+<div class="grain"></div></section>
+</div>
+<div id="hud"><div id="prog"><i></i></div><div id="cnt"></div></div>
+<script src="js/gsap.min.js"></script><script>(function () {
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  const STATIC = /[?&]static=1/.test(location.search);
+  const startAt = (location.hash.match(/#(\d+)/) || [])[1];
+  let cur = -1, busy = false;
+  function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(-50%,-50%) scale(${s})`; }
+  addEventListener('resize', fit); fit();
+
+  const fmt = (v, dec, sep) => { let s = Number(v).toFixed(dec); if (sep) s = Number(s).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }); return s; };
+  function finalState(sl) {
+    sl.querySelectorAll('[data-count]').forEach(el => { const t = parseFloat(el.dataset.count), d = +(el.dataset.dec || 0); el.textContent = fmt(t, d, el.dataset.sep) + (el.dataset.suf || ''); });
+    sl.querySelectorAll('[data-w]').forEach(el => { el.style.width = (parseFloat(el.dataset.w) / 100 * 420) + 'px'; });
+    sl.querySelectorAll('[data-wpx]').forEach(el => { el.style.width = el.dataset.wpx + 'px'; });
+    sl.querySelectorAll('.mk').forEach(el => { el.style.right = el.dataset.r + 'px'; el.style.opacity = 1; });
+  }
+  function animateIn(sl) {
+    const items = [...sl.querySelectorAll('[data-a]')];
+    if (STATIC || !window.gsap) { items.forEach(e => { e.style.opacity = 1; }); finalState(sl); return; }
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    items.forEach((el, i) => {
+      const t = 0.15 + i * 0.07, a = el.dataset.a;
+      if (a === 'up') tl.fromTo(el, { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: .9 }, t);
+      else if (a === 'zoom') tl.fromTo(el, { opacity: 0, scale: .86 }, { opacity: 1, scale: 1, duration: 1.1, ease: 'expo.out' }, t);
+      else tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 1.0 }, t);
+    });
+    sl.querySelectorAll('[data-count]').forEach((el) => {
+      const t = parseFloat(el.dataset.count), d = +(el.dataset.dec || 0), o = { v: 0 };
+      tl.to(o, { v: t, duration: 1.8, ease: 'power2.out', onUpdate: () => { el.textContent = fmt(o.v, d, el.dataset.sep) + (el.dataset.suf || ''); }, onComplete: () => { el.textContent = fmt(t, d, el.dataset.sep) + (el.dataset.suf || ''); } }, .35);
+    });
+    sl.querySelectorAll('[data-w]').forEach(el => { tl.fromTo(el, { width: 0 }, { width: (parseFloat(el.dataset.w) / 100 * 420), duration: 1.4, ease: 'power3.out' }, .6); });
+    sl.querySelectorAll('[data-wpx]').forEach(el => { tl.fromTo(el, { width: 0 }, { width: +el.dataset.wpx, duration: 1.4, ease: 'power3.out' }, .8); });
+    sl.querySelectorAll('.mk').forEach((el, i) => { tl.fromTo(el, { right: 120, opacity: 0 }, { right: +el.dataset.r, opacity: 1, duration: 1.8, ease: 'power3.inOut' }, .4 + i * .15); });
+    sl.querySelectorAll('.nd1,.nd2').forEach((el, i) => { tl.fromTo(el, { rotate: -66 - i * 3 }, { rotate: 0, duration: 1.8, ease: 'elastic.out(1,.6)' }, .5 + i * .15); });
+  }
+  function go(n) {
+    if (n < 0 || n >= slides.length || n === cur || busy) return;
+    const prev = slides[cur], next = slides[n];
+    busy = !STATIC;
+    next.classList.add('active');
+    next.querySelectorAll('.kb').forEach(k => { k.style.animation = 'none'; k.offsetHeight; k.style.animation = ''; });
+    if (prev) { prev.classList.remove('active'); prev.classList.add('leaving'); }
+    if (!STATIC && window.gsap) {
+      next.querySelectorAll('[data-a]').forEach(e => e.style.opacity = 0);
+      gsap.fromTo(next, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: .8, ease: 'power2.out', onComplete: () => { if (prev) prev.classList.remove('leaving'); busy = false; } });
+      animateIn(next);
+    } else { next.style.opacity = 1; if (prev) prev.classList.remove('leaving'); animateIn(next); busy = false; }
+    cur = n;
+    document.body.style.background = next.classList.contains('dark') || next.classList.contains('bg-ink') ? '#0B3B39' : '#FEFAEE';
+    document.querySelector('#prog i').style.width = ((n + 1) / slides.length * 100) + '%';
+    document.getElementById('cnt').textContent = (n + 1) + ' / ' + slides.length;
+    history.replaceState(null, '', '#' + (n + 1));
+  }
+  addEventListener('keydown', e => {
+    if (['ArrowLeft', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    else if (['ArrowRight', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home' || e.code === 'KeyW') restart(); else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key === 'f' || e.key === 'F' || e.key === 'ب') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  });
+  function restart() { busy = false; go(0); }
+  document.addEventListener('click', e => {
+    const g = e.target.closest('[data-go]');
+    if (g) { const t = document.querySelector('.slide.' + g.dataset.go); if (t) return go(+t.dataset.i); }
+    if (e.clientX > innerWidth * 0.75) go(cur - 1); else go(cur + 1);
+  });
+  document.addEventListener('contextmenu', e => { e.preventDefault(); go(cur - 1); });
+  window.__go = go;
+  go(startAt ? Math.min(slides.length - 1, Math.max(0, startAt - 1)) : 0);
+})();
+</script></body></html>
