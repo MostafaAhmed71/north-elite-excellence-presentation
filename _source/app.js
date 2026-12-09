@@ -16,7 +16,7 @@
     sl.querySelectorAll('[data-wpx]').forEach(el => { el.style.width = el.dataset.wpx + 'px'; });
     sl.querySelectorAll('.mk').forEach(el => { el.style.right = el.dataset.r + 'px'; el.style.opacity = 1; });
   }
-  const CARD_SEL = '.x3goals .gl,.x4kpi .kp,.x4jour .jc,.x3tasks .tk,.x3team .tm,.x3std .sc,.x3su .s,.x4ch .c,.x4sat .sa,.x3imp .im,.x3inn .in,.x4rc,.cm,.pftile,.hicard,.pfben,.pfo,.gcard,.cstep,.initv,.mem,.ptile,.medal,.nx,.pfqr';
+  const CARD_SEL = '.x3goals .gl,.x4kpi .kp,.x4jour .jc,.x3tasks .tk,.x3team .tm,.x3std .sc,.x3su .s,.x4ch .c,.x4sat .sa,.x3imp .im,.x3inn .in,.x4rc,.cm,.pftile,.hicard,.pfben,.pfo,.gcard,.cstep,.initv,.mem,.ptile,.medal,.nx,.pfqr,.sd-val,.sd-tr,.sd-st,.sd-tm,.sd-pl,.sd-pil,.sd-ms,.sd-iv,.sd-ev,.sd-su,.sd-fc';
   document.querySelectorAll(CARD_SEL).forEach(el => { el.classList.add('fxcard'); el.dataset.a = 'card'; el.dataset.t0 = el.style.transform || ''; });
   function animateIn(sl) {
     const items = [...sl.querySelectorAll('[data-a]')];

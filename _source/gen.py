@@ -618,12 +618,13 @@ if V2:
         return list(range(s0, len(slides))) or fallback
     ATH_SEG = _chap('chapter_athar3.py', list(range(85, 85 + NPG_ATHAR)))
     SAD_SEG = _chap('chapter_sadara3.py', [72])
+    QUD_SEG = _chap('chapter_qudrati3.py', [])
     OLY_SEG = _chap('chapter_olympiad3.py', [73])
     MAG_SEG = _chap('chapter_magazine3.py', [74])
     ORDER = ([0,1,2,3,4,5,6,7] +
              [8,9,10, 34,35,36, 37,38,39, 40, 63,64,65,66] + MAG_SEG +
              [11,12,17,13,14,15,16, 42,41,43,44, 18,19, 47,48,49,50] + ATH_SEG +
-             [20,21,22,23,24, 51,52,53,54] + SAD_SEG + [55,56,57, 25,26, 45,46, 58,59] + OLY_SEG +
+             [20,21,22,23,24, 51,52,53,54] + SAD_SEG + [55,56,57, 25,26] + QUD_SEG + [45,46, 58,59] + OLY_SEG +
              [27,28, 60,61,62, 29,30] +
              [31, 70, 68, 69] + [33, 67])
     DOMOF = {}
