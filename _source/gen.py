@@ -624,10 +624,22 @@ if V2:
     QUD_SEG = _chap('chapter_qudrati3.py', [])
     OLY_SEG = _chap('chapter_olympiad3.py', [73])
     MAG_SEG = _chap('chapter_magazine3.py', [74])
+    # ---- one platform = one contiguous block (user: "اسم المنصة وصور وبعدين تقرير المنصة… لغبطة") ----
+    # A platform that has a native chapter is shown ONLY through its chapter; its old pf-* showcase slides are dropped.
+    _has = lambda fn: V3 and os.path.exists(os.path.join(BASE, fn))
+    def _ins_before_last(seg, extra):   # put extra slides just before the chapter's conclusion slide
+        return seg[:-1] + extra + seg[-1:] if seg else extra
+    # أثر: season photos (19) go after the 3 case files; poster gallery (18) + pf-09 «تحدي العقول» (47-50) dropped (duplicates)
+    ATH = (ATH_SEG[:17] + [19] + ATH_SEG[17:]) if _has('chapter_athar3.py') else [18, 19, 47, 48, 49, 50] + ATH_SEG
+    # صدارة: keep the measured-impact slide (54: 56%→82%) inside the chapter, before its conclusion
+    SAD = _ins_before_last(SAD_SEG, [54]) if _has('chapter_sadara3.py') else [51, 52, 53, 54] + SAD_SEG
+    QUD = QUD_SEG if _has('chapter_qudrati3.py') else [55, 56, 57]
+    OLY = OLY_SEG if _has('chapter_olympiad3.py') else [58, 59] + OLY_SEG
+    MAG = MAG_SEG if _has('chapter_magazine3.py') else [63, 64, 65, 66] + MAG_SEG
     ORDER = ([0,1,2,3,4,5,6,7] +
-             [8,9,10, 34,35,36, 37,38,39, 40, 63,64,65,66] + MAG_SEG +
-             [11,12,17,13,14,15,16, 42,41,43,44, 18,19, 47,48,49,50] + ATH_SEG +
-             [20,21,22,23,24, 51,52,53,54] + SAD_SEG + [55,56,57, 25,26] + QUD_SEG + [45,46, 58,59] + OLY_SEG +
+             [8,9,10, 34,35,36, 37,38,39, 40] + MAG +
+             [11,12,17,13,14,15,16, 42,41,43,44] + ATH +
+             [20,21,22,23,24] + SAD + QUD + [25,26, 45,46] + OLY +
              [27,28, 60,61,62, 29,30] +
              [31, 70, 68, 69] + [33, 67])
     DOMOF = {}
@@ -650,5 +662,9 @@ html = f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <div id="stage">{secs}</div>
 <div id="hud"><div id="prog"><i></i></div><div id="cnt"></div><button id="auto" title="تشغيل تلقائي (A)">▶ تلقائي</button></div>
 <script src="js/gsap.min.js"></script><script>{js}</script></body></html>'''
+if V2:   # index links of platforms now shown through their native chapter → jump to the chapter cover
+    for _pf, _fn, _cv in [('pf-09', 'chapter_athar3.py', 'x3-01'), ('pf-10', 'chapter_sadara3.py', 'sd-01'), ('pf-11', 'chapter_qudrati3.py', 'qd-01'),
+                          ('pf-12', 'chapter_olympiad3.py', 'ol-01'), ('pf-14', 'chapter_magazine3.py', 'mg-01')]:
+        if _has(_fn): html = html.replace(f'data-go="{_pf}"', f'data-go="{_cv}"')
 open(DECK + '/' + ('index.html' if V3 else 'index-v2-legacy.html' if V2 else 'index-v1-legacy.html'), 'w').write(html)
 print('slides', len(slides))
