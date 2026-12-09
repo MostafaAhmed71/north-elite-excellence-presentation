@@ -1,0 +1,19 @@
+{
+  "name": "excellence-deck",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "shot": "node shot.js",
+    "overlap": "node ov.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}
