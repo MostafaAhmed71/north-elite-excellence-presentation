@@ -16,14 +16,13 @@ begin('قدراتي', 'QUDRATI', 21, 'qd', 3)
 # ============ 01 COVER (dark) ============
 X(f'''{DK()}
 <div class="abs" style="right:110px;top:72px;padding:10px 26px;border-radius:99px;background:rgba(254,172,36,.14);border:1px solid rgba(254,172,36,.35);color:{G_};font:800 22px Cairo" data-a="up">متوسطة وثانوية نخبة الشمال الأهلية · العام الدراسي 1448هـ</div>
-<div class="abs x4word" style="right:110px;top:175px;margin-top:0;font-size:200px;line-height:1.15" data-a="zoom">قدراتي</div>
+<div class="abs x4word" style="right:110px;top:150px;margin-top:0;font-size:200px;line-height:1.5" data-a="zoom">قدراتي</div>
 <div class="abs" style="right:120px;top:445px;font:800 32px Cairo;letter-spacing:10px;color:{M_}" data-a="up">Q U D R A T I</div>
 <div class="abs" style="right:115px;top:505px;width:890px;font:800 46px/1.4 Cairo;color:#fff" data-a="up">لكل طالب قدرات وطموح <span style="color:{G_}">يستحق الدعم</span>، ومستقبل <span style="color:#7FD6CB">يستحق الاستثمار</span></div>
 <div class="abs" style="right:115px;top:645px;width:840px;font:500 24px/1.6 Cairo;color:rgba(255,255,255,.78)" data-a="up">منظومة رقمية متكاملة لبناء جاهزية طلاب المرحلة الثانوية لاختبار القدرات العامة (كمي ولفظي).</div>
-<div class="abs" style="left:90px;top:105px;width:820px;height:690px">
- <div class="abs sd-shot" style="left:160px;top:0;width:640px;height:400px;transform:rotate(2deg)" data-a="zoom"><img src="img/plat/qudrati/02-student-home.jpg" data-lb="img/plat/qudrati/02-student-home.jpg" alt=""><span class="cap">لوحة الطالب الذكية</span></div>
- <div class="abs sd-shot" style="left:0;top:240px;width:540px;height:340px;transform:rotate(-3deg);z-index:2" data-a="zoom"><img src="img/plat/qudrati/01-admin-analytics.jpg" data-lb="img/plat/qudrati/01-admin-analytics.jpg" alt=""><span class="cap">تقارير الإدارة · +21.15% تحسن</span></div>
- <div class="abs sd-shot" style="left:360px;top:375px;width:430px;height:270px;transform:rotate(1.5deg);z-index:3" data-a="zoom"><img src="img/plat/qudrati/10-simulator-exam.jpg" data-lb="img/plat/qudrati/10-simulator-exam.jpg" alt=""><span class="cap">المحاكي الزمني</span></div>
+<div class="abs" style="left:0;top:0;width:900px;height:860px">
+{BR("plat/qudrati/10-simulator-exam.jpg", "qudrati.northelite.tech", 80, 150, 760, 480)}
+{PH("plat/qudrati/c/ph-02-student-home.jpg", 600, 320, 250, 500)}
 </div>
 <div class="abs x4strip" style="left:110px;right:110px;bottom:70px">
  <div><b data-count="5568" data-sep="1">0</b><span>سؤالًا في البنك (2,500 لفظي · 3,068 كمي)</span></div>
@@ -67,69 +66,44 @@ _vals = [
     ("التحسين المستمر", P_), ("المسؤولية الذاتية", O_),
     ("الشراكة والتكامل", M_), ("الخصوصية والأمان", G_),
 ]
+_vcx, _vcy, _vR = 1250, 640, 310
 X(f'''{BL()}{H("الهوية والأرقام", "قدراتي في أرقام… والقيم الحاكمة الثماني")}
-<div class="abs" style="right:110px;top:250px;width:540px;display:flex;flex-direction:column;gap:22px">
- <div class="sd-val" style="--c:{P_};padding:26px 30px" data-a="card"><h5 style="font-size:56px;margin:0">~5,000</h5><p style="font-size:22px">سؤالًا تقريبًا في البنك المصدري (تجاوز 5,568 في المنصة الحية)</p></div>
- <div class="sd-val" style="--c:{G_};padding:26px 30px" data-a="card"><h5 style="font-size:56px;margin:0;color:#C25A00">2</h5><p style="font-size:22px">مساران تدريبيان متكاملان: القسم الكمي والقسم اللفظي</p></div>
- <div class="sd-val" style="--c:{O_};padding:26px 30px" data-a="card"><h5 style="font-size:56px;margin:0">9</h5><p style="font-size:22px">مهارات تدريبية رئيسية (5 لفظية + 4 كمية)</p></div>
+<div class="abs x5np" style="right:110px;top:250px;width:520px;bottom:85px" data-a="zoom">
+ <div><b data-count="5000" data-sep=",">5,000</b><i>~</i><span>سؤالًا تقريبًا في البنك المصدري<br><small>(تجاوز 5,568 في المنصة الحية)</small></span></div>
+ <div><b data-count="2">2</b><span>مساران تدريبيان متكاملان: الكمي واللفظي</span></div>
+ <div><b data-count="9">9</b><span>مهارات تدريبية رئيسية (5 لفظية + 4 كمية)</span></div>
 </div>
-<div class="abs" style="left:110px;top:250px;width:1100px;bottom:85px;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr);gap:20px">
-{''.join(f'<div class="sd-val" style="--c:{c};display:flex;align-items:center;gap:18px;padding:20px 28px" data-a="card"><b style="position:static;font-size:38px;opacity:.45">{i + 1:02d}</b><h5 style="margin:0;font-size:28px">{v}</h5></div>' for i, (v, c) in enumerate(_vals))}
-</div>''', "")
+<svg class="abs" style="left:0;top:0;width:1920px;height:1080px;overflow:visible"><circle data-draw cx="{1920 - _vcx}" cy="{_vcy}" r="{_vR}" fill="none" stroke="#FEAC24" stroke-width="2.5" stroke-dasharray="6 12"/></svg>
+<div class="abs x3hub" style="left:{1920 - _vcx - 125}px;top:{_vcy - 125}px;width:250px;height:250px" data-a="zoom"><b>قيم<br>قدراتي</b></div>
+{''.join(f'<div class="abs x5vn" style="left:{1920 - _vcx + _vR * math.cos(-math.pi / 2 + i * math.pi / 4) - 130:.0f}px;top:{_vcy + _vR * math.sin(-math.pi / 2 + i * math.pi / 4) - 40:.0f}px;--c:{c}" data-a="pop"><b>{i + 1:02d}</b><span>{v}</span></div>' for i, (v, c) in enumerate(_vals))}
+''', "")
 
 # ============ 05 LIVE PLATFORM 1: ADMIN ANALYTICS & STUDENT HOME (dark) ============
 X(f'''{DK()}{H("من داخل المنصة · 1 من 4", "لوحة القيادة الإدارية وتجربة الطالب الحية", dk=True)}
-<div class="abs sd-shot" style="right:110px;top:245px;width:820px;height:505px" data-a="zoom"><img src="img/plat/qudrati/01-admin-analytics.jpg" data-lb="img/plat/qudrati/01-admin-analytics.jpg" alt=""><span class="cap">تقارير الإدارة · متابعة الالتزام ونقاط الضعف</span></div>
-<div class="abs sd-shot" style="left:110px;top:245px;width:820px;height:505px" data-a="zoom"><img src="img/plat/qudrati/02-student-home.jpg" data-lb="img/plat/qudrati/02-student-home.jpg" alt=""><span class="cap">الواجهة الرئيسية للطالب · الدرجة التقديرية</span></div>
-<div class="abs sd-eq" style="left:110px;right:110px;bottom:70px">
- <div data-a="up"><span style="color:{G_}">+21.15%</span><small>متوسط التحسن (التشخيصي ← المحاكي)</small></div>
- <em>·</em>
- <div data-a="up"><span style="color:#7FD6CB">69.79%</span><small>متوسط القسم اللفظي (2,500 سؤال)</small></div>
- <em>·</em>
- <div data-a="up"><span style="color:{O_}">46.54%</span><small>متوسط القسم الكمي (3,068 سؤالًا)</small></div>
- <em>·</em>
- <div style="background:rgba(254,172,36,.14);border-color:rgba(254,172,36,.45)" data-a="up"><span style="color:{G_}">متابعة لحظية</span><small>حصر غير المتدربين وأضعف 3 مهارات</small></div>
-</div>''', "", dark=True)
+{BR("plat/qudrati/c/01-admin.jpg", "qudrati.northelite.tech/admin", 110, 250, 1020, 640)}
+{PH("plat/qudrati/c/ph-02-student-home.jpg", 980, 430, 250, 520)}
+{FEAT([("69.79%", "متوسط القسم اللفظي (2,500 سؤال).", "#2BB3A3"), ("46.54%", "متوسط القسم الكمي (3,068 سؤالًا).", O_), ("متابعة لحظية", "حصر غير المتدربين وأضعف 3 مهارات في الفصل.", G_)], 110, 250, 540, dk=True)}
+''', "", dark=True)
 
 # ============ 06 LIVE PLATFORM 2: SMART STUDY PLAN ============
-_plan_ui = [
-    ("01 · البداية", "03-study-plan-intro.png", "أنشئ خطة تدريب حتى يوم اختبارك", "عدّاد ليوم الاختبار، هدف يومي واضح، ومراحل مرتبة من التأسيس للمراجعة.", P_),
-    ("02 · المعالج الذكي", "04-study-plan-wizard.jpg", "تخصيص الموعد وساعات المذاكرة", "تحديد تاريخ الاختبار وأيام المراجعة وعدد ساعات المذاكرة اليومية (4 خطوات).", O_),
-    ("03 · الخطة النشطة", "05-study-plan-active.jpg", "4 مراحل متتابعة حتى الاختبار", "التأسيس ← التدريب المكثف ← المحاكيات ← مراجعة ما قبل الاختبار.", M_),
-]
 X(f'''{BL()}{H("من داخل المنصة · 2 من 4", "الخطة التدريبية الذكية حتى يوم الاختبار")}
-<div class="abs sd-flow3" style="left:110px;right:110px;top:245px;bottom:85px">
-{''.join(f'<div class="sd-fc" style="--c:{c}" data-a="card"><div class="imgbox"><img src="img/plat/qudrati/{im}" data-lb="img/plat/qudrati/{im}" alt=""></div><span class="step">{st}</span><h5>{t}</h5><p>{d}</p></div>' for st, im, t, d, c in _plan_ui)}
-</div>''', "")
+{BR("plat/qudrati/04-study-plan-wizard.jpg", "qudrati.northelite.tech/plan", 110, 250, 1020, 640)}
+{PH("plat/qudrati/c/ph-05-study-plan-active.jpg", 980, 430, 250, 520)}
+{FEAT([("أنشئ خطة تدريب حتى يوم اختبارك", "عدّاد ليوم الاختبار، هدف يومي واضح، ومراحل مرتبة من التأسيس للمراجعة.", P_), ("تخصيص الموعد وساعات المذاكرة", "تحديد تاريخ الاختبار وأيام المراجعة وعدد ساعات المذاكرة اليومية (4 خطوات).", O_), ("4 مراحل متتابعة حتى الاختبار", "التأسيس ← التدريب المكثف ← المحاكيات ← مراجعة ما قبل الاختبار.", M_)], 110, 250, 540)}
+''', "")
 
 # ============ 07 LIVE PLATFORM 3: GUIDED TRAINING, ERROR NOTEBOOK, RULES ============
-_train_ui = [
-    ("01 · خريطة المهارات", "06-guided-training.jpg", "التدريب الموجه (9 مهارات)", "5 مهارات لفظية + 4 مهارات كمية مع تحديد الأولويات ونسبة الإتقان.", P_),
-    ("02 · دفتر أخطائي", "07-error-notebook.jpg", "التعلم من الأخطاء حتى الإتقان", "تجميع الأخطاء حسب المهارة ومراجعتها حتى الإجابة الصحيحة مرتين متتاليتين.", O_),
-    ("03 · ورقة القواعد", "08-rules-sheet.png", "مرجع رقمي شامل للقواعد", "تجميع قوانين الكمي واستراتيجيات اللفظي لتسهيل الاستيعاب والمراجعة.", G_),
-]
-X(f'''{BL()}{H("من داخل المنصة · 3 من 4", "التدريب الموجه، دفتر الأخطاء، وورقة القواعد")}
-<div class="abs sd-flow3" style="left:110px;right:110px;top:245px;bottom:85px">
-{''.join(f'<div class="sd-fc" style="--c:{c}" data-a="card"><div class="imgbox"><img src="img/plat/qudrati/{im}" data-lb="img/plat/qudrati/{im}" alt=""></div><span class="step">{st}</span><h5>{t}</h5><p>{d}</p></div>' for st, im, t, d, c in _train_ui)}
-</div>''', "")
+X(f'''{BL()}{H("من داخل المنصة · 3 من 4", "التدريب الموجه ودفتر الأخطاء وورقة القواعد")}
+{BR("plat/qudrati/06-guided-training.jpg", "qudrati.northelite.tech/training", 110, 250, 1020, 640, tall=True)}
+{PH("plat/qudrati/c/ph-07-error-notebook.jpg", 980, 430, 250, 520)}
+{FEAT([("التدريب الموجه (9 مهارات)", "5 مهارات لفظية + 4 مهارات كمية مع تحديد الأولويات ونسبة الإتقان.", P_), ("دفتر أخطائي", "تجميع الأخطاء حسب المهارة ومراجعتها حتى الإجابة الصحيحة مرتين متتاليتين.", O_), ("ورقة القواعد", "مرجع رقمي يجمع قوانين الكمي واستراتيجيات اللفظي لتسهيل الاستيعاب والمراجعة.", G_)], 110, 250, 540)}
+''', "")
 
 # ============ 08 LIVE PLATFORM 4: SIMULATOR EXAM (dark) ============
 X(f'''{DK()}{H("من داخل المنصة · 4 من 4", "الاختبار المحاكي الزمني… كالاختبار الفعلي", dk=True)}
-<div class="abs sd-shot" style="right:110px;top:245px;width:1080px;height:665px" data-a="zoom"><img src="img/plat/qudrati/10-simulator-exam.jpg" data-lb="img/plat/qudrati/10-simulator-exam.jpg" alt=""><span class="cap">واجهة الاختبار المحاكي · 48 سؤالًا · مؤقت 50 دقيقة</span></div>
-<div class="abs" style="left:110px;top:245px;width:580px;bottom:105px;display:flex;flex-direction:column;gap:22px;justify-content:center">
- <div style="padding:28px 30px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)" data-a="card">
-  <b style="font:800 32px Cairo;color:{G_}">إدارة الوقت والتصفح</b>
-  <p style="margin:8px 0 0;font:500 21px/1.6 Cairo;color:rgba(255,255,255,.82)">مؤقت زمني حقيقي، لوحة تصفح سريعة لـ 48 سؤالًا، وإمكانية وضع علامة للمراجعة.</p>
- </div>
- <div style="padding:28px 30px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)" data-a="card">
-  <b style="font:800 32px Cairo;color:#7FD6CB">المسودة الرقمية</b>
-  <p style="margin:8px 0 0;font:500 21px/1.6 Cairo;color:rgba(255,255,255,.82)">مساحة تفاعلية لتدوين خطوات الحل الرياضي وتنمية مهارات حل المشكلات.</p>
- </div>
- <div style="padding:28px 30px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)" data-a="card">
-  <b style="font:800 32px Cairo;color:{O_}">قياس الأثر التراكمي</b>
-  <p style="margin:8px 0 0;font:500 21px/1.6 Cairo;color:rgba(255,255,255,.82)">منحنى تطور درجات المحاكي مقارنة بالتشخيصي وتقارير قابلة للتصدير PDF/CSV.</p>
- </div>
-</div>''', "", dark=True)
+{BR("plat/qudrati/10-simulator-exam.jpg", "qudrati.northelite.tech/exam", 110, 250, 1100, 680)}
+{FEAT([("إدارة الوقت والتصفح", "مؤقت زمني حقيقي، لوحة تصفح سريعة لـ 48 سؤالًا، وإمكانية وضع علامة للمراجعة.", G_), ("المسودة الرقمية", "مساحة تفاعلية لتدوين خطوات الحل الرياضي وتنمية مهارات حل المشكلات.", "#2BB3A3"), ("قياس الأثر التراكمي", "منحنى تطور درجات المحاكي مقارنة بالتشخيصي وتقارير قابلة للتصدير PDF/CSV.", O_)], 110, 250, 500, dk=True)}
+''', "", dark=True)
 
 # ============ 09 DETAILED GOALS (8) ============
 _goals = [
@@ -154,14 +128,9 @@ _hs = [
     ("03", "الصف الثالث الثانوي", "رفع الجاهزية للاختبار والتدريب على المحاكيات ومعالجة الضعف.", M_, 410),
 ]
 X(f'''{BL()}{H("الفئة المستهدفة", "تدرّج مسارات المرحلة الثانوية والمستفيدين")}
-<div class="abs sd-tiers" style="left:110px;right:110px;top:235px;height:420px">
-{''.join(f'<div class="sd-tr" style="--c:{c};height:{h}px" data-a="card"><i>{n}</i><h5>{t}</h5><p>{d}</p></div>' for n, t, d, c, h in _hs)}
-</div>
-<div class="abs" style="left:110px;right:110px;top:695px;bottom:80px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
- <div class="sd-st" style="--c:{P_}" data-a="card"><div class="ic">{IC("users", 30, "#fff")}</div><div><h5 style="font-size:24px">المعلمون</h5><p style="font-size:18px">الاستفادة من التقارير وتوجيه الخطط العلاجية والإثرائية.</p></div></div>
- <div class="sd-st" style="--c:{O_}" data-a="card"><div class="ic">{IC("chart", 30, "#fff")}</div><div><h5 style="font-size:24px">إدارة المدرسة</h5><p style="font-size:18px">متابعة مؤشرات الأداء وقياس التحسن واتخاذ القرارات.</p></div></div>
- <div class="sd-st" style="--c:{G_}" data-a="card"><div class="ic">{IC("home", 30, I_)}</div><div><h5 style="font-size:24px">أولياء الأمور</h5><p style="font-size:18px">متابعة المستوى التدريبي وتعزيز دور الأسرة.</p></div></div>
-</div>''', "")
+<div class="abs x5st" style="left:110px;right:110px;top:250px;height:470px">{''.join(f'<div class="sp" style="--c:{c};height:{58 + k * 21}%" data-a="up"><b>{n}</b><h5>{t}</h5><p>{d}</p></div>' for k, (n, t, d, c, h) in enumerate(_hs))}</div>
+<div class="abs x5who" style="left:110px;right:110px;top:755px;bottom:85px">{''.join(f'<div style="--c:{c}" data-a="card"><i>{IC(ic, 34, "#fff")}</i><div><h5>{t}</h5><p>{d}</p></div></div>' for t, d, c, ic in [("المعلمون", "الاستفادة من التقارير وتوجيه الخطط العلاجية والإثرائية.", P_, "users"), ("إدارة المدرسة", "متابعة مؤشرات الأداء وقياس التحسن واتخاذ القرارات.", O_, "chart"), ("أولياء الأمور", "متابعة المستوى التدريبي وتعزيز دور الأسرة.", "#C98A00", "home")])}</div>
+''', "")
 
 # ============ 11 STUDENT JOURNEY & 6 DIFFERENTIATORS ============
 _j6 = [
@@ -193,10 +162,10 @@ _tools = [
     ("المسابقات والأهداف اليومية", "مهام تدريبية يومية واختبارات تنافسية تعزّز الدافعية والمثابرة.", O_),
     ("لوحات الأداء وتقارير أولياء الأمور", "عرض مؤشرات التقدم والإتقان للمدرسة + تقارير فردية قابلة للمشاركة مع الأسرة.", M_),
 ]
+_tic = ['search', 'target', 'file', 'monitor', 'book', 'star', 'chart']
 X(f'''{BL()}{H("الأدوات والخصائص التعليمية", "أربع عشرة أداة رقمية في منظومة واحدة")}
-<div class="abs" style="left:110px;right:110px;top:245px;bottom:80px;display:grid;grid-template-columns:repeat(2,1fr);gap:18px">
-{''.join(f'<div class="sd-val" style="--c:{c};padding:22px 28px;{"grid-column:span 2" if i == 6 else ""}" data-a="card"><h5 style="font-size:25px;margin-bottom:6px">{t}</h5><p style="font-size:19px">{d}</p></div>' for i, (t, d, c) in enumerate(_tools))}
-</div>''', "")
+<div class="abs x5apps" style="left:110px;right:110px;top:250px;bottom:85px">{''.join(f'<div class="aptile" style="--c:{c}" data-a="card"><div class="ai">{IC(_tic[i], 42, "#fff")}</div><h5>{t}</h5><p>{d}</p></div>' for i, (t, d, c) in enumerate(_tools))}</div>
+''', "")
 
 # ============ 13 ROLES & RESPONSIBILITIES (8) ============
 _roles = [
@@ -260,7 +229,7 @@ _std1 = [
     ("التعليم والتعلم · بناء الخبرات", "تكافؤ الفرص، الفروق الفردية، التعلم الإلكتروني والعددي", "تدريب مجاني، خطط فردية، ومحاكيات رقمية", "سجلات الحسابات، الخطط الفردية، صور المنصة", P_),
 ]
 X(f'''{BL()}{H("الارتباط بمعايير التقويم · 1 من 2", "مواءمة قدراتي مع الإدارة المدرسية وبناء خبرات التعلم")}
-<div class="abs" style="left:110px;right:110px;top:245px">
+<div class="abs" style="left:110px;right:110px;top:250px;bottom:85px">
 <table class="sd-mat">
  <thead><tr><th style="width:24%">المجال والمعيار</th><th style="width:24%">جانب الارتباط</th><th style="width:28%">آلية الدعم</th><th style="width:24%">الشواهد المقترحة</th></tr></thead>
  <tbody>{''.join(f'<tr class="r" style="--c:{c};--i:{i}" data-a="row"><td>{a}</td><td>{b}</td><td>{d}</td><td>{e}</td></tr>' for i, (a, b, d, e, c) in enumerate(_std1))}</tbody>
@@ -277,7 +246,7 @@ _std2 = [
     ("نواتج التعلم · التطور الشخصي", "تعزيز الاتجاهات الإيجابية والاستقلالية", "الخطط الفردية ودفتر الأخطاء والأهداف اليومية", "استبانات الطلاب وتقارير الالتزام", O_),
 ]
 X(f'''{BL()}{H("الارتباط بمعايير التقويم · 2 من 2", "مواءمة قدراتي مع تقويم التعلم ونواتج التعلم")}
-<div class="abs" style="left:110px;right:110px;top:245px">
+<div class="abs" style="left:110px;right:110px;top:250px;bottom:85px">
 <table class="sd-mat">
  <thead><tr><th style="width:24%">المجال والمعيار</th><th style="width:24%">جانب الارتباط</th><th style="width:28%">آلية الدعم</th><th style="width:24%">الشواهد المقترحة</th></tr></thead>
  <tbody>{''.join(f'<tr class="r" style="--c:{c};--i:{i}" data-a="row"><td>{a}</td><td>{b}</td><td>{d}</td><td>{e}</td></tr>' for i, (a, b, d, e, c) in enumerate(_std2))}</tbody>
@@ -311,10 +280,15 @@ _recs = [
     ("تعزيز مشاركة أولياء الأمور في متابعة الخطط التدريبية.", M_),
     ("إجراء دراسات دورية لقياس فاعلية المبادرة وأثرها التعليمي.", G_),
 ]
+_rpos8 = [(1190, 235), (1190, 425), (1190, 615), (1190, 805), (110, 805), (110, 615), (110, 425), (110, 235)]
+_ric8 = ['layers', 'users', 'clock' if False else 'refresh', 'chart', 'file', 'star', 'home', 'search']
+_cx8, _cy8 = 960, 640
+_l8 = ''.join(f'<path data-draw d="M{_cx8} {_cy8} L{x + (0 if x > 900 else 620)} {y + 75}" stroke="{O_}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="{x + (0 if x > 900 else 620)}" cy="{y + 75}" r="8" fill="{O_}"/>' for x, y in _rpos8)
 X(f'''{BL()}{H("التوصيات", "ثماني توصيات لاستثمار المنصة وتعظيم أثرها")}
-<div class="abs" style="left:110px;right:110px;top:245px;bottom:80px;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr);gap:18px">
-{''.join(f'<div class="sd-val" style="--c:{c};display:flex;align-items:center;gap:20px;padding:22px 28px" data-a="card"><b style="position:static;font-size:40px;opacity:.4">{i + 1:02d}</b><h5 style="margin:0;font-size:24px;color:#0B3B39">{t}</h5></div>' for i, (t, c) in enumerate(_recs))}
-</div>''', "")
+<svg class="abs" style="left:0;top:0;width:1920px;height:1080px" viewBox="0 0 1920 1080">{_l8}</svg>
+<div class="abs x4hubr" style="left:{_cx8 - 130}px;top:{_cy8 - 130}px;width:260px;height:260px" data-a="zoom"><i></i><b data-count="8">8</b><span>توصيات</span><small>لتعظيم الأثر</small></div>
+{''.join(f'<div class="abs x4rc x5rc8" style="left:{x}px;top:{y}px;--c:{c};--rot:{(-0.8, 0.6, -0.5, 0.9, -0.7, 0.5, -0.6, 0.8)[i]}deg" data-a="card"><em class="pin"></em><div class="hd"><i>{IC(_ric8[i], 26, "#fff")}</i><small>التوصية {i + 1:02d}</small></div><h5>{t}</h5></div>' for i, ((t, c), (x, y)) in enumerate(zip(_recs, _rpos8)))}
+''', "")
 
 # ============ 20 SUSTAINABILITY MATRIX (10 DIMENSIONS) ============
 _sust = [
@@ -329,10 +303,10 @@ _sust = [
     ("التطويرية", "دراسة التغذية الراجعة وتنفيذ التحسين", "فصليًا", P_),
     ("البيانات", "النسخ الاحتياطي وحماية الخصوصية", "دوريًا", O_),
 ]
+_sic = ['home', 'book', 'monitor', 'file', 'users', 'star', 'heart', 'chart', 'refresh', 'shield']
 X(f'''{BL()}{H("مصفوفة الاستدامة", "عشرة أبعاد تضمن استمرارية مبادرة قدراتي")}
-<div class="abs sd-evg" style="left:110px;right:110px;top:245px;bottom:80px;grid-template-rows:1fr 1fr">
-{''.join(f'<div class="sd-ev" style="--c:{c}" data-a="card"><span class="code">{freq}</span><h5>الاستدامة {t}</h5><p>{d}</p></div>' for t, d, freq, c in _sust)}
-</div>''', "")
+<div class="abs x5rh" style="left:110px;right:110px;top:250px;bottom:85px">{''.join(f'<div style="--c:{c}" data-a="card"><i>{IC(_sic[k], 32, "#fff")}</i><div><h5>الاستدامة {t}</h5><p>{d}</p></div><em>{freq}</em></div>' for k, (t, d, freq, c) in enumerate(_sust))}</div>
+''', "")
 
 # ============ 21 CONCLUSION + SIGNATURES (dark) ============
 X(f'''{DK()}

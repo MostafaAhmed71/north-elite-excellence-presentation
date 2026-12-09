@@ -610,6 +610,9 @@ if V2:
 </div>''', dom=dom, dark=True, cls=f"rep-{key}")
     exec(open(BASE + '/chapter_athar.py').read())
     exec(open(BASE + '/chapter_pages.py').read())
+    from typing import TYPE_CHECKING as _TC
+    if _TC:
+        def page_slides(key: str, title: str, dom: int, kick: str) -> int: ...
     NPG_ATHAR = page_slides('athar', 'أثر ATHAR', 2, 'التعليم والتعلم · تقرير المبادرة')
     # v3 native platform chapters: chapter_<key>3.py (built with x4_kit.py). Missing file -> old report viewer slide is kept.
     def _chap(fn, fallback):

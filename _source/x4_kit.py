@@ -52,3 +52,18 @@ _IC = {
 }
 def IC(n, s=34, c='currentColor', w=2):
     return f'<svg viewBox="0 0 24 24" width="{s}" height="{s}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round">{_IC[n]}</svg>'
+
+# ---- x5: live product-tour components (browser + phone mockups) ----
+def BR(img, url, x, y, w, h, side='left', tall=False, a='zoom', extra=''):
+    """Browser-window mockup. img relative to img/. tall=True → slow vertical auto-scroll, else slow Ken-Burns zoom."""
+    return (f'<div class="abs x5br" style="{side}:{x}px;top:{y}px;width:{w}px;height:{h}px{extra}" data-a="{a}">'
+            f'<div class="bar"><i></i><i></i><i></i><span>{IC("shield", 15, "#1E9C8D", 2.4)} {url}</span></div>'
+            f'<div class="vp"><img class="{"scr" if tall else "kb"}" src="img/{img}" data-lb="img/{img}" alt=""></div></div>')
+def PH(img, x, y, w=300, h=610, side='left', a='zoom', extra=''):
+    """Phone mockup with auto-scrolling page."""
+    return (f'<div class="abs x5ph" style="{side}:{x}px;top:{y}px;width:{w}px;height:{h}px{extra}" data-a="{a}">'
+            f'<div class="scrn"><img class="scr" src="img/{img}" data-lb="img/{img}" alt=""></div></div>')
+def FEAT(items, x, y, w, dk=False, side='right'):
+    """Numbered feature callouts: items = [(title, text, color)]"""
+    return (f'<div class="abs x5feat{" dk" if dk else ""}" style="{side}:{x}px;top:{y}px;width:{w}px">' +
+            ''.join(f'<div data-a="up" style="--c:{c}"><b>{i + 1:02d}</b><div><h5>{t}</h5><p>{d}</p></div></div>' for i, (t, d, c) in enumerate(items)) + '</div>')

@@ -16,14 +16,13 @@ begin('صدارة', 'SADARA', 25, 'sd', 3)
 # ============ 01 COVER (dark) ============
 X(f'''{DK()}
 <div class="abs" style="right:110px;top:72px;padding:10px 26px;border-radius:99px;background:rgba(254,172,36,.14);border:1px solid rgba(254,172,36,.35);color:{G_};font:800 22px Cairo" data-a="up">متوسطة وثانوية نخبة الشمال الأهلية · العام الدراسي 1448هـ</div>
-<div class="abs x4word" style="right:110px;top:175px;margin-top:0;font-size:210px;line-height:1.15" data-a="zoom">صدارة</div>
+<div class="abs x4word" style="right:110px;top:150px;margin-top:0;font-size:210px;line-height:1.5" data-a="zoom">صدارة</div>
 <div class="abs" style="right:120px;top:450px;font:800 32px Cairo;letter-spacing:10px;color:{M_}" data-a="up">S A D A R A</div>
 <div class="abs" style="right:115px;top:510px;width:900px;font:800 54px/1.35 Cairo;color:#fff" data-a="up">نقيس المهارة… <span style="color:{G_}">لنصنع التفوق</span></div>
 <div class="abs" style="right:115px;top:610px;width:850px;font:500 25px/1.65 Cairo;color:rgba(255,255,255,.78)" data-a="up">منظومة تقويم وتدريب رقمي قائمة على المهارات، تشخّص الفجوات وتوجّه التدخلات وترفع جاهزية «نافس».</div>
-<div class="abs" style="left:90px;top:105px;width:820px;height:690px">
- <div class="abs sd-shot" style="left:160px;top:0;width:640px;height:400px;transform:rotate(2deg)" data-a="zoom"><img src="img/plat/sadara/home.png" data-lb="img/plat/sadara/home.png" alt=""><span class="cap">الواجهة الرئيسية</span></div>
- <div class="abs sd-shot" style="left:0;top:240px;width:540px;height:340px;transform:rotate(-3deg);z-index:2" data-a="zoom"><img src="img/plat/sadara/subjects.png" data-lb="img/plat/sadara/subjects.png" alt=""><span class="cap">تحدي المهارات · 82 مهارة</span></div>
- <div class="abs sd-shot" style="left:360px;top:375px;width:430px;height:270px;transform:rotate(1.5deg);z-index:3" data-a="zoom"><img src="img/plat/sadara/podium.png" data-lb="img/plat/sadara/podium.png" alt=""><span class="cap">لوحة الصدارة</span></div>
+<div class="abs" style="left:0;top:0;width:900px;height:860px">
+{BR("plat/sadara/home.png", "sadara.northelite.tech", 80, 150, 760, 500)}
+{PH("plat/sadara/c/ph-units.jpg", 600, 330, 250, 500)}
 </div>
 <div class="abs x4strip" style="left:110px;right:110px;bottom:70px">
  <div><b data-count="82">0</b><span>مهارة أساسية في 3 مواد</span></div>
@@ -91,59 +90,32 @@ X(f'''{BL()}{H("الهوية التربوية للمبادرة", "رؤيتنا،
 
 # ============ 05 LIVE PLATFORM 1: HOME & 3 SUBJECTS (dark) ============
 X(f'''{DK()}{H("من داخل المنصة · 1 من 4", "تجربة الطالب: تعلّم. نافس. تصدّر.", dk=True)}
-<div class="abs sd-shot" style="right:110px;top:245px;width:820px;height:515px" data-a="zoom"><img src="img/plat/sadara/home.png" data-lb="img/plat/sadara/home.png" alt=""><span class="cap">الرئيسية · هدف الأسبوع ومهمة اليوم</span></div>
-<div class="abs sd-shot" style="left:110px;top:245px;width:820px;height:515px" data-a="zoom"><img src="img/plat/sadara/subjects.png" data-lb="img/plat/sadara/subjects.png" alt=""><span class="cap">تحدي المهارات · 3 مواد أساسية</span></div>
-<div class="abs sd-eq" style="left:110px;right:110px;bottom:70px">
- <div data-a="up"><span style="color:#7FD6CB">القراءة · 19 مهارة</span><small>التقاط الدليل وفهم ما بين السطور</small></div>
- <em>+</em>
- <div data-a="up"><span style="color:{O_}">الرياضيات · 34 مهارة</span><small>مسار المعادلات والعمليات</small></div>
- <em>+</em>
- <div data-a="up"><span style="color:{M_}">العلوم · 29 مهارة</span><small>تحليل التجربة وتفسير البيانات</small></div>
- <em>=</em>
- <div style="background:rgba(254,172,36,.14);border-color:rgba(254,172,36,.45)" data-a="up"><span style="color:{G_}">82 مهارة مستهدفة</span><small>مسارات متدرجة لكل طالب</small></div>
-</div>''', "", dark=True)
+{BR("plat/sadara/subjects.png", "sadara.northelite.tech", 110, 250, 1020, 640)}
+{PH("plat/sadara/c/ph-units.jpg", 980, 470, 250, 500)}
+<div class="abs" style="right:110px;top:255px;width:520px" data-a="up"><div class="x5big" data-count="82">82</div><div style="font:800 30px Cairo;color:#fff;margin-top:6px">مهارة أساسية مستهدفة</div><div style="font:500 21px Cairo;color:rgba(255,255,255,.65)">مسارات متدرجة لكل طالب</div></div>
+{FEAT([("القراءة · 19 مهارة", "التقاط الدليل وفهم ما بين السطور.", "#2BB3A3"), ("الرياضيات · 34 مهارة", "مسار المعادلات والعمليات.", O_), ("العلوم · 29 مهارة", "تحليل التجربة وتفسير البيانات.", G_)], 110, 470, 520, dk=True)}
+''', "", dark=True)
 
 # ============ 06 LIVE PLATFORM 2: LEARNING JOURNEY ============
-_flow_ui = [
-    ("01 · الوحدات", "units.png", "وحدات الشرح وبنك الأسئلة", "تنظيم المهارات في وحدات (450 سؤالًا في القراءة: المفردات، الفهم، النقد).", P_),
-    ("02 · الدرس والأمثلة", "lesson.png", "شرح الدرس والأمثلة المحلولة", "استراتيجيات الاستنتاج وجداول العلاقات الدلالية والأخطاء الشائعة قبل الاختبار.", O_),
-    ("03 · التحدي", "question.png", "تحدي المهارات التفاعلي", "أسئلة موقوتة مع زر «أحتاج تلميحًا» وتأكيد فوري للإجابة.", M_),
-]
 X(f'''{BL()}{H("من داخل المنصة · 2 من 4", "رحلة التعلم: من الوحدة إلى التحدي")}
-<div class="abs sd-flow3" style="left:110px;right:110px;top:245px;bottom:85px">
-{''.join(f'<div class="sd-fc" style="--c:{c}" data-a="card"><div class="imgbox"><img src="img/plat/sadara/{im}" data-lb="img/plat/sadara/{im}" alt=""></div><span class="step">{st}</span><h5>{t}</h5><p>{d}</p></div>' for st, im, t, d, c in _flow_ui)}
-</div>''', "")
+{BR("plat/sadara/lesson.png", "sadara.northelite.tech/lesson", 110, 250, 1020, 640, tall=True)}
+{PH("plat/sadara/c/ph-units.jpg", 980, 430, 250, 520)}
+{FEAT([("وحدات الشرح وبنك الأسئلة", "تنظيم المهارات في وحدات (450 سؤالًا في القراءة: المفردات، الفهم، النقد).", P_), ("شرح الدرس والأمثلة المحلولة", "استراتيجيات الاستنتاج وجداول العلاقات الدلالية والأخطاء الشائعة قبل الاختبار.", O_), ("تحدي المهارات التفاعلي", "أسئلة موقوتة مع زر «أحتاج تلميحًا» وتأكيد فوري للإجابة.", M_)], 110, 250, 540)}
+''', "")
 
 # ============ 07 LIVE PLATFORM 3: SIMULATOR & PRE/POST (dark) ============
 X(f'''{DK()}{H("من داخل المنصة · 3 من 4", "المحاكي التدريبي والقياس القبلي والبعدي", dk=True)}
-<div class="abs sd-shot" style="right:110px;top:245px;width:540px;height:730px" data-a="zoom"><img src="img/plat/sadara/simulator.png" data-lb="img/plat/sadara/simulator.png" alt=""><span class="cap">اختبارات أسبوعية + القياس القبلي والبعدي</span></div>
-<div class="abs sd-shot" style="left:590px;top:245px;width:620px;height:380px" data-a="zoom"><img src="img/plat/sadara/exam.png" data-lb="img/plat/sadara/exam.png" alt=""><span class="cap">واجهة الاختبار الفعلي · مؤقت 10 د/قسم</span></div>
-<div class="abs sd-shot" style="left:110px;top:245px;width:450px;height:380px" data-a="zoom"><img src="img/plat/sadara/national-day.png" data-lb="img/plat/sadara/national-day.png" alt=""><span class="cap">نسخة اليوم الوطني السعودي</span></div>
-<div class="abs" style="left:110px;top:660px;width:1100px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
- <div style="padding:26px 26px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)" data-a="card">
-  <b style="font:800 44px Cairo;color:{G_}">30 سؤالًا</b>
-  <div style="font:600 20px/1.5 Cairo;color:rgba(255,255,255,.82);margin-top:6px">10 رياضيات · 10 علوم · 10 قراءة في كل محاكٍ أسبوعي (30 دقيقة).</div>
- </div>
- <div style="padding:26px 26px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)" data-a="card">
-  <b style="font:800 44px Cairo;color:{M_}">قبلي ⇄ بعدي</b>
-  <div style="font:600 20px/1.5 Cairo;color:rgba(255,255,255,.82);margin-top:6px">اختباران متكافئان داخل المنصة لقياس الفجوة ثم إثبات التحسن بدقة.</div>
- </div>
- <div style="padding:26px 26px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)" data-a="card">
-  <b style="font:800 44px Cairo;color:{O_}">تفاعل وطني</b>
-  <div style="font:600 20px/1.5 Cairo;color:rgba(255,255,255,.82);margin-top:6px">تصميم خاص للأسبوع الخامس (اليوم الوطني السعودي) يدمج الهوية بالتقويم.</div>
- </div>
-</div>''', "", dark=True)
+{BR("plat/sadara/exam.png", "sadara.northelite.tech/simulator", 110, 250, 1020, 640)}
+{PH("plat/sadara/c/ph-simulator.jpg", 980, 430, 250, 520)}
+{FEAT([("30 سؤالًا", "10 رياضيات · 10 علوم · 10 قراءة في كل محاكٍ أسبوعي (30 دقيقة).", G_), ("قبلي ⇄ بعدي", "اختباران متكافئان داخل المنصة لقياس الفجوة ثم إثبات التحسن بدقة.", "#2BB3A3"), ("تفاعل وطني", "تصميم خاص للأسبوع الخامس (اليوم الوطني السعودي) يدمج الهوية بالتقويم.", O_)], 110, 250, 540, dk=True)}
+''', "", dark=True)
 
 # ============ 08 LIVE PLATFORM 4: PROGRESS, RESULTS & PODIUM ============
-X(f'''{BL()}{H("من داخل المنصة · 4 من 4", "التحليل الفردي، التقارير التفصيلية، ومنصة الصدارة")}
-<div class="abs sd-shot" style="right:110px;top:245px;width:460px;height:735px;border-color:rgba(11,59,57,.14)" data-a="zoom"><img src="img/plat/sadara/progress.png" data-lb="img/plat/sadara/progress.png" alt=""><span class="cap">ملف تقدمي · الشارات والإتقان</span></div>
-<div class="abs sd-shot" style="left:600px;top:245px;width:710px;height:430px;border-color:rgba(11,59,57,.14)" data-a="zoom"><img src="img/plat/sadara/podium.png" data-lb="img/plat/sadara/podium.png" alt=""><span class="cap">منصة التتويج التشجيعية (1 · 2 · 3)</span></div>
-<div class="abs sd-shot" style="left:110px;top:245px;width:460px;height:430px;border-color:rgba(11,59,57,.14)" data-a="zoom"><img src="img/plat/sadara/results.png" data-lb="img/plat/sadara/results.png" alt=""><span class="cap">تحليل الإجابات سؤالًا بسؤال</span></div>
-<div class="abs" style="left:110px;top:705px;width:1200px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
- <div class="sd-val" style="--c:{P_};padding:22px 26px" data-a="card"><h5 style="font-size:26px">تقارير المهارات الفردية</h5><p style="font-size:19px">نسبة إتقان كل مادة وكل محور مع توصية آلية بالمهارات المقترحة للطالب.</p></div>
- <div class="sd-val" style="--c:{O_};padding:22px 26px" data-a="card"><h5 style="font-size:26px">التحفيز والشارات</h5><p style="font-size:19px">منصة تتويج صفية ومدرسية وشارات إنجاز ترفع دافعية التدريب المستمر.</p></div>
- <div class="sd-val" style="--c:{M_};padding:22px 26px" data-a="card"><h5 style="font-size:26px">تشخيص فوري لكل سؤال</h5><p style="font-size:19px">مراجعة الأخطاء وتصحيح الفهم فور تسليم المحاكي دون انتظار.</p></div>
-</div>''', "")
+X(f'''{BL()}{H("من داخل المنصة · 4 من 4", "التحليل الفردي والتقارير ومنصة الصدارة")}
+{BR("plat/sadara/podium.png", "sadara.northelite.tech/leaderboard", 110, 250, 1020, 640)}
+{PH("plat/sadara/c/ph-progress.jpg", 980, 430, 250, 520)}
+{FEAT([("تقارير المهارات الفردية", "نسبة إتقان كل مادة وكل محور مع توصية آلية بالمهارات المقترحة للطالب.", P_), ("التحفيز والشارات", "منصة تتويج صفية ومدرسية وشارات إنجاز ترفع دافعية التدريب المستمر.", O_), ("تشخيص فوري لكل سؤال", "مراجعة الأخطاء وتصحيح الفهم فور تسليم المحاكي دون انتظار.", M_)], 110, 250, 540)}
+''', "")
 
 # ============ 09 DETAILED GOALS (6) ============
 _goals = [
@@ -170,7 +142,7 @@ _mat7 = [
     ("توثيق الأثر", "نسبة مؤشرات الأداء المدعومة بشواهد قابلة للتحقق", "التقارير والشواهد", M_),
 ]
 X(f'''{BL()}{H("حوكمة المؤشرات", "مصفوفة الأهداف ومؤشرات الأداء")}
-<div class="abs" style="left:110px;right:110px;top:245px">
+<div class="abs" style="left:110px;right:110px;top:250px;bottom:85px">
 <table class="sd-mat">
  <thead><tr><th style="width:26%">الهدف</th><th style="width:46%">مؤشر قياس الأداء</th><th style="width:28%">أداة التحقق</th></tr></thead>
  <tbody>{''.join(f'<tr class="r" style="--c:{c};--i:{i}" data-a="row"><td>{a}</td><td>{b}</td><td>{d}</td></tr>' for i, (a, b, d, c) in enumerate(_mat7))}</tbody>
@@ -184,19 +156,9 @@ _grades = [
     ("03", "طلاب الصف الثالث المتوسط", "التقويم والتدريب الموجه للمهارات المرتبطة باختبارات «نافس».", M_, 420),
 ]
 X(f'''{BL()}{H("نطاق التطبيق", "الفئات المستهدفة في متوسطة نخبة الشمال الأهلية")}
-<div class="abs sd-tiers" style="left:110px;right:110px;top:235px;height:430px">
-{''.join(f'<div class="sd-tr" style="--c:{c};height:{h}px" data-a="card"><i>{n}</i><h5>{t}</h5><p>{d}</p></div>' for n, t, d, c, h in _grades)}
-</div>
-<div class="abs sd-sts" style="left:110px;right:110px;top:705px;bottom:80px">
- <div class="sd-st" style="--c:{P_}" data-a="card">
-  <div class="ic">{IC("users", 34, "#fff")}</div>
-  <div><h5>04 · المعلمون</h5><p>متابعة إتقان المهارات، مراجعة الأسئلة، وتنفيذ خطط الدعم والعلاج.</p></div>
- </div>
- <div class="sd-st" style="--c:{G_}" data-a="card">
-  <div class="ic">{IC("home", 34, I_)}</div>
-  <div><h5>05 · أولياء الأمور</h5><p>متابعة تقدم الأبناء في المهارات الأساسية ودعم جاهزيتهم للاختبارات.</p></div>
- </div>
-</div>''', "")
+<div class="abs x5st" style="left:110px;right:110px;top:250px;height:470px">{''.join(f'<div class="sp" style="--c:{c};height:{58 + k * 21}%" data-a="up"><b>{n}</b><h5>{t}</h5><p>{d}</p></div>' for k, (n, t, d, c, h) in enumerate(_grades))}</div>
+<div class="abs x5who" style="left:110px;right:110px;top:755px;bottom:85px">{''.join(f'<div style="--c:{c}" data-a="card"><i>{IC(ic, 34, "#fff")}</i><div><h5>{t}</h5><p>{d}</p></div></div>' for t, d, c, ic in [("المعلمون", "متابعة إتقان المهارات، مراجعة الأسئلة، وتنفيذ خطط الدعم والعلاج.", P_, "users"), ("أولياء الأمور", "متابعة تقدم الأبناء في المهارات الأساسية ودعم جاهزيتهم للاختبارات.", O_, "home")])}</div>
+''', "")
 
 # ============ 12 BASELINE & TARGETS (dark) ============
 _targets = [
@@ -270,7 +232,7 @@ _mat13 = [
     ("قياس الأثر", "نتائج القياس القبلي", "زيادة 10 نقاط مئوية", "2-2-1-3", "المقارنة القبلية والبعدية", O_),
 ]
 X(f'''{BL()}{H("الارتباط بمؤشرات التقويم", "مصفوفة ربط المرتكزات بمؤشرات التقويم المدرسي")}
-<div class="abs" style="left:110px;right:110px;top:245px">
+<div class="abs" style="left:110px;right:110px;top:250px;bottom:85px">
 <table class="sd-mat">
  <thead><tr><th style="width:20%">المرتكز</th><th style="width:26%">خط الأساس</th><th style="width:17%">المستهدف</th><th style="width:14%">المؤشر</th><th style="width:23%">الشاهد المطلوب</th></tr></thead>
  <tbody>{''.join(f'<tr class="r" style="--c:{c};--i:{i}" data-a="row"><td>{a}</td><td>{b}</td><td><b>{t}</b></td><td><span class="bdg">{ind}</span></td><td>{e}</td></tr>' for i, (a, b, t, ind, e, c) in enumerate(_mat13))}</tbody>
@@ -388,8 +350,9 @@ _sust = [
     ("الاستدامة التوثيقية", "تطوير نطاق المبادرة وفق نتائج تقويم فاعليتها مع إمكانية زيادة المهارات والتدريبات والفئات.", P_, "layers", 610),
 ]
 X(f'''{BL()}{H("الاستدامة والتوسع المستقبلي", "خمسة أبعاد تضمن استمرارية الأثر")}
-<div class="abs sd-sust" style="left:110px;right:110px;top:245px;bottom:85px">
-{''.join(f'<div class="sd-su" style="--c:{c};height:{h}px" data-a="card"><div class="ic">{IC(ic, 32, "#fff" if c != G_ else I_)}</div><h5>{t}</h5><p>{d}</p></div>' for t, d, c, ic, h in _sust)}
+<div class="abs x5pil" style="left:110px;right:110px;top:250px;bottom:85px">
+ <div class="cols">{''.join(f'<div class="pcol" style="--c:{c}" data-a="card"><div class="ic">{IC(ic, 40, "#fff")}</div><small>البعد {i + 1:02d}</small><h5>{t}</h5><p>{d}</p></div>' for i, (t, d, c, ic, h) in enumerate(_sust))}</div>
+ <div class="base" data-a="up">{IC("refresh", 30, "#FEAC24")}<span>أثرٌ مستمر… لا ينتهي بانتهاء الدورة</span></div>
 </div>''', "")
 
 # ============ 25 CONCLUSION + SIGNATURES (dark) ============
