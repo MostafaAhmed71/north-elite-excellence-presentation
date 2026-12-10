@@ -30,7 +30,7 @@ META = {
  "13-reviews": dict(d=[2], core=False, shots=[]),
  "14-math-lab": dict(d=[2], core=False, shots=[]),
  "15-permission": dict(d=[4], core=True, shots=[("10-exit", "لوحة التحكم: طلبات الخروج اليومية"), ("10-exit-02-guide", "دليل المنصة: الأدوار ومسار طلب الخروج")]),
- "16-magazine": dict(d=[1, 3], core=False, shots=[("11-magazine", "الصفحة الرئيسية للمجلة الإلكترونية"), ("11-magazine-03-competition", "مسابقة «بعدسة وطن» داخل المجلة"), ("11-magazine-04-archive", "أرشيف الأنشطة حسب الأعوام الدراسية")]),
+ "16-magazine": dict(d=[1], core=False, shots=[("11-magazine", "الصفحة الرئيسية للمجلة الإلكترونية"), ("11-magazine-03-competition", "مسابقة «بعدسة وطن» داخل المجلة"), ("11-magazine-04-archive", "أرشيف الأنشطة حسب الأعوام الدراسية")]),
 }
 
 def _qr(url, dark="#0B3B39"):
@@ -100,10 +100,22 @@ for k, p in enumerate(_LINKED, 1):
     if shots:
         left = f'<div class="abs" style="left:90px;top:230px" data-a="zoom">{_bframe(url, shots[0][0], 900)}</div><div class="abs" style="left:90px;top:800px;width:900px;font-size:20px;color:{C["muted"]}" data-a="fade">{shots[0][1]} · لقطة من الواجهة الفعلية</div>'
     else:
-        left = f'''<div class="abs pfqr" style="left:90px;top:200px;width:900px;height:640px" data-a="zoom">
- <div style="width:300px;height:300px;padding:18px;background:#fff;border-radius:22px;box-shadow:0 20px 40px -20px rgba(11,59,57,.4)">{_qr(url)}</div>
- <div style="margin-top:26px;font-size:24px;font-weight:800;color:{C['ink']};direction:ltr">{url.replace("https://","")}</div>
- <div style="margin-top:12px;font-size:20px;color:{C['muted']};max-width:620px;text-align:center;line-height:1.6">امسح الرمز لفتح المنصة مباشرة. لقطات الواجهة لم تُوثَّق بعد، ولذلك لا تُعرض هنا صور للواجهة.</div></div>'''
+        left = f'''<div class="abs" style="left:90px;top:215px" data-a="zoom">
+ <div class="bframe" style="width:900px"><div class="bbar"><i></i><i></i><i></i><span>{url.replace("https://","")}</span></div>
+  <div style="width:900px;height:506px;background:linear-gradient(155deg,#FFFDF7,#F3EFE0);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border-top:1px solid rgba(11,59,57,.08)">
+   <div style="width:74px;height:74px;border-radius:22px;background:rgba(5,94,91,.09);border:2px dashed rgba(5,94,91,.3);display:grid;place-items:center;font-size:34px;color:{C['petrol']}">▣</div>
+   <div style="font:800 30px Cairo;color:{C['ink']}">ضع لقطة المنصة هنا</div>
+   <div style="font:600 19px Cairo;color:{C['muted']}">{p['name']}</div>
+  </div>
+ </div>
+</div>
+<div class="abs pfqr" style="left:90px;top:768px;width:900px;height:142px;flex-direction:row;justify-content:flex-start;gap:24px;padding:14px 24px" data-a="up">
+ <div style="width:112px;height:112px;padding:8px;background:#fff;border-radius:14px;box-shadow:0 12px 24px -14px rgba(11,59,57,.35);flex:none">{_qr(url)}</div>
+ <div style="text-align:right">
+  <div style="font:800 22px Cairo;color:{C['petrol']}">امسح للزيارة</div>
+  <div style="font:700 20px Cairo;color:{C['ink']};direction:ltr;text-align:right;margin-top:2px">{url.replace("https://","")}</div>
+ </div>
+</div>'''
     S(f'''
 <div class="abs blob" style="left:-260px;bottom:-320px;width:900px;height:900px;background:{DOMC[m['d'][0]]};opacity:.12"></div>
 {_nav()}{head}

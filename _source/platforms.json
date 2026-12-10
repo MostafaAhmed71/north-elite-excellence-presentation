@@ -54,7 +54,7 @@
   },
   {
     "name": "رصد الدرجات للمعلم",
-    "url": "https://grades.northelite0.com",
+    "url": "https://grades.northelite.tech",
     "description": "المعلم يرصد درجات طلابه وتظهر بعد اعتمادها في الاستعلام",
     "benefits": {
       "الإدارة": "كل درجة موثّقة باسم من رصدها",
@@ -264,7 +264,7 @@
   },
   {
     "name": "الخروج والاستئذان",
-    "url": "https://permission.northelite0.com",
+    "url": "https://permission.northelite.tech",
     "description": "ولي الأمر يطلب خروج ابنه ويظهر الطلب عند الفصل والبوابة",
     "benefits": {
       "الإدارة": "سجل منضبط لكل حالات الخروج",
@@ -284,7 +284,7 @@
   },
   {
     "name": "مجلة الأنشطة المدرسية",
-    "url": "https://su.northelite0.com",
+    "url": "https://su.northelite.tech",
     "description": "توثيق الأنشطة والفعاليات والمسابقات",
     "benefits": {
       "الإدارة": "واجهة إعلامية للمدرسة",

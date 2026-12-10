@@ -155,7 +155,7 @@ for i, (n, r) in enumerate(mem):
     if os.path.exists(DECK + '/' + ph):
         photo = f'<div class="abs fill cmcut" style="background-image:url({ph})"></div>'
     else:
-        photo = SIL
+        photo = f'<div class="abs" style="left:50%;top:50%;transform:translate(-50%,-50%);width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(254,172,36,.55);display:grid;place-items:center;font:800 48px Cairo;color:#FEAC24;box-shadow:0 12px 28px -10px rgba(0,0,0,.45)">{n.strip()[0]}</div>'
     bg = 'radial-gradient(120% 70% at 50% 28%,#FFC15A,#FE7A08 55%,#B84F00)' if lead else 'radial-gradient(120% 70% at 50% 28%,#16A096,#055E5B 55%,#033B38)'
     cards += f'''<div class="cm{" lead" if lead else ""}" data-a="up"><div class="cmph" style="background:{bg}">{photo}<span class="cmn">{i+1:02d}</span></div>
 <div class="cmb"><div class="cmname">{n}</div><div class="cmrole">{r}</div></div></div>'''
@@ -330,7 +330,7 @@ S(f'''
 {''.join(f'<div data-a="up"><div style="font-weight:800;font-size:96px;line-height:1;color:{C["oranget"]}" data-count="{v}" data-dec="{2 if "." in v else 0}" data-suf="%">{v}%</div><div style="font-size:26px;color:{C["text"]};font-weight:700">{l}</div></div>' for v,l in [("45","مهارات التفكير العليا"),("46.75","تحليل نتائج التقويم"),("49","تقويم التعلم")])}</div>
 <div class="abs" style="right:120px;top:440px;width:760px">
 <div class="kick" style="color:{C['petrol']};margin-bottom:4px" data-a="up">ماذا فعلنا</div>
-{''.join(f'<div class="li sm" data-a="up"><b>{t}</b><span>{s}</span></div>' for t,s in [("حقيبة التعلم النشط والتقويم","لمعلمي المرحلتين: استراتيجيات وأدوات تغذية راجعة"),("مجتمعات تعلم مبنية على الدليل","قرارات تعليمية من نتائج الطلبة"),("تحسين اللغة الإنجليزية","أضعف مادة في 4 صفوف"),("مهرجان العلوم والابتكار","تعلم تطبيقي قائم على التجريب"),("مجلة النخبة الرقمية","كتابة وبحث وإنتاج طلابي")])}</div>
+{''.join(f'<div class="li sm" data-a="up"><b>{t}</b><span>{s}</span></div>' for t,s in [("حقيبة التعلم النشط والتقويم","لمعلمي المرحلتين: استراتيجيات وأدوات تغذية راجعة"),("مجتمعات تعلم مبنية على الدليل","قرارات تعليمية من نتائج الطلبة"),("تحسين اللغة الإنجليزية","أضعف مادة في 4 صفوف"),("مهرجان العلوم والابتكار","تعلم تطبيقي قائم على التجريب")])}</div>
 <div class="abs photo" style="left:120px;top:110px;width:820px;height:520px" data-a="fade"><div class="abs fill kb" style="background:url(img/smartclass2.jpg) center/cover"></div><span class="cap">التعلم النشط والسبورة التفاعلية</span></div>
 <div class="abs photo" style="left:120px;top:660px;width:400px;height:300px" data-a="fade"><div class="abs fill" style="background:url(img/sci_organ.jpg) center/cover"></div><span class="cap">مهرجان العلوم والابتكار</span></div>
 <div class="abs photo" style="left:540px;top:660px;width:400px;height:300px" data-a="fade"><div class="abs fill" style="background:url(img/maker2.jpg) center/cover"></div><span class="cap">تعلم تطبيقي</span></div>
@@ -408,7 +408,7 @@ S(f'''
 <div class="abs kb-wrap" style="left:0;top:0;bottom:0;width:620px"><div class="abs fill kb" style="background:url(img/honor.jpg) 40% center/cover"></div></div>
 <div class="abs" style="left:0;top:0;bottom:0;width:620px;background:linear-gradient(90deg,rgba(254,250,238,0) 55%,{C['cream']} 100%)"></div>
 {domain_chip(3).replace('class="dchip"','class="dchip abs" style="right:120px;top:70px"')}
-<div class="abs h1" style="right:120px;top:110px;font-size:66px" data-a="up">نافس 1447هـ: قفزة في الرياضيات والعلوم</div>
+<div class="abs h1" style="right:120px;top:120px;width:1160px;font-size:52px;white-space:nowrap;z-index:2" data-a="up">نافس 1447هـ: قفزة في الرياضيات والعلوم</div>
 <div class="abs" style="right:120px;top:230px;width:1120px">{blocks}</div>
 <div class="abs note" style="right:120px;bottom:60px;width:1120px" data-a="fade">نسبة من اجتازوا الحد الأدنى للإتقان · الثالث المتوسط (46 مختبرًا من 59). القراءة أعلى من المملكة، والأولوية مستمرة: 54.4% في المستوى المنخفض جدًا.</div>
 ''', dom=3)
@@ -516,7 +516,7 @@ S(f'''
 # ---------------- ECOSYSTEM ----------------
 plat = [("p_01-nokhba-admin", "منصة النخبة للإدارة والتميز المؤسسي", C['petrol']), ("p_02-control-02-dashboard", "كنترول نخبة الشمال", C['petrol']), ("p_05-injazi", "إنجازي", C['oranget']),
         ("p_06-qudrati", "قدراتي", C['goldt']), ("p_07-sadara", "صدارة", C['goldt']), ("p_08-athar", "أثر | تحدي العقول", C['goldt']),
-        ("p_09-olympiad", "أولمبياد النخبة", C['goldt']), ("p_10-exit", "الخروج والاستئذان", C['mintt']), ("p_11-magazine", "مجلة الأنشطة المدرسية", C['mintt'])]
+        ("p_09-olympiad", "أولمبياد النخبة", C['goldt']), ("p_10-exit", "الخروج والاستئذان", C['mintt']), ("p_11-magazine", "مجلة الأنشطة المدرسية", C['petrol'])]
 tiles = ''.join(f'<div class="ptile" data-a="zoom"><div class="pimg" style="background-image:url(img/{f}.jpg)"></div><div class="pl"><i style="background:{c}"></i>{n}</div></div>' for f, n, c in plat)
 gal("البيئة المدرسية · القيم والهوية", "اليوم الوطني… هوية تُمارَس", "الطلاب يرسمون ويصمّمون ويبتكرون أعمالًا وطنية، ضمن برنامج القيم والانتماء.",
     [("natday1","",1,1,"center 30%"),("o03","رسم وطني"),("natday2",""),("maker1","مشغل الابتكار"),("maker2","",2,1)], 4, cols=3, rows=2, accent="#7FE0D3")
@@ -636,7 +636,45 @@ if V2:
     QUD = QUD_SEG if _has('chapter_qudrati3.py') else [55, 56, 57]
     OLY = OLY_SEG if _has('chapter_olympiad3.py') else [58, 59] + OLY_SEG
     MAG = MAG_SEG if _has('chapter_magazine3.py') else [63, 64, 65, 66] + MAG_SEG
-    ORDER = ([0,1,2,3,4,5,6,7] +
+    W_IDX = len(slides)
+    S(f'''
+<div class="abs fill" style="background:radial-gradient(ellipse at 75% 25%,#0E6A64 0%,#033B38 52%,#06201F 100%)"></div>
+<div class="abs blob" style="left:-220px;bottom:-260px;width:860px;height:860px;background:{C['gold']};opacity:.14"></div>
+<img class="abs" src="img/logo.png" style="right:120px;top:90px;width:170px" data-a="fade">
+<div class="abs kick" style="right:120px;top:300px;color:{C['gold']}" data-a="up">ترحيب بضيوف مدارس نخبة الشمال · العام الدراسي 1448هـ</div>
+<div class="abs mega" style="right:112px;top:350px;width:1680px;font-size:88px;line-height:1.42;color:#fff" data-a="up">أهلًا وسهلًا بلجنة <span style="color:{C['gold']}">التقويم الخارجي</span><br>في متوسطة وثانوية نخبة الشمال الأهلية</div>
+<div class="abs lead" style="right:120px;top:690px;width:1420px;color:rgba(255,255,255,.88);font-size:32px;line-height:1.6" data-a="up">يسعدنا أن نستعرض معكم رحلة متوسطة وثانوية نخبة الشمال الأهلية من الانطلاق إلى التميز في المجالات الأربعة.</div>
+<div class="abs row" style="right:120px;bottom:110px;gap:18px" data-a="up">
+ <span class="pill dark">متوسطة وثانوية نخبة الشمال الأهلية</span>
+ <span style="color:rgba(255,255,255,.78);font-size:24px">رفحاء · إدارة تعليم الحدود الشمالية · بإشراف مدير المدرسة محمد نصر الدين</span></div>
+<div class="abs row" style="left:110px;bottom:124px;gap:14px" data-a="fade"><i class="bar4" style="background:{C['petrol']};box-shadow:0 0 0 1px rgba(255,255,255,.5)"></i><i class="bar4" style="background:{C['orange']}"></i><i class="bar4" style="background:{C['gold']}"></i><i class="bar4" style="background:{C['mint']}"></i></div>
+''', dark=True, cls="sl-welcome")
+    A_IDX = len(slides)
+    S(f'''
+<div class="abs fill" style="background:radial-gradient(ellipse at 25% 20%,#0E5A55 0%,#033B38 55%,#06201F 100%)"></div>
+<div class="abs blob" style="right:-220px;top:-260px;width:820px;height:820px;background:{C['mint']};opacity:.10"></div>
+<div class="abs kick" style="right:120px;top:110px;color:{C['gold']}" data-a="up">تنظيم العرض · خطة اليومين</div>
+<div class="abs" style="right:112px;top:155px;font-weight:800;font-size:78px;line-height:1.2;color:#fff" data-a="up">أجندة العرض التقديمي</div>
+<div class="abs" style="right:120px;left:120px;top:315px;bottom:210px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px">
+ <div class="gcard" style="padding:44px 36px;border-color:rgba(43,224,200,.38);display:flex;flex-direction:column;justify-content:center" data-a="up">
+  <div class="gk" style="color:#2BE0C8">اليوم الأول · الشرائح 3–73</div>
+  <div class="gt" style="font-size:42px;margin:10px 0 18px">المجال الأول والثاني</div>
+  <div style="font-size:25px;line-height:1.75;color:rgba(255,255,255,.84)">الافتتاح والرؤية والأرقام، ثم مجال <b>الإدارة المدرسية</b> (ومجلة النخبة الرقمية)، ومجال <b>التعليم والتعلم</b> (ومبادرة أثر).</div>
+ </div>
+ <div class="gcard" style="padding:44px 36px;border-color:rgba(254,172,36,.42);cursor:pointer;display:flex;flex-direction:column;justify-content:center" data-go="dom3" data-a="up">
+  <div class="gk" style="color:{C['gold']}">اليوم الثاني · الشرائح 74–154</div>
+  <div class="gt" style="font-size:42px;margin:10px 0 18px">المجال الثالث والرابع والختام</div>
+  <div style="font-size:25px;line-height:1.75;color:rgba(255,255,255,.84)">مجال <b>نواتج التعلم</b> (صدارة، قدراتي، أولمبياد النخبة)، ومجال <b>البيئة المدرسية</b>، ثم المنظومة الرقمية والختام.</div>
+ </div>
+ <div class="gcard" style="padding:44px 36px;border-color:rgba(232,101,10,.45);cursor:pointer;display:flex;flex-direction:column;justify-content:center" data-go="pf-index" data-a="up">
+  <div class="gk" style="color:#FFB067">مرجع وملحق · الشرائح 155–156</div>
+  <div class="gt" style="font-size:42px;margin:10px 0 18px">فهرس المنصات والملحق</div>
+  <div style="font-size:25px;line-height:1.75;color:rgba(255,255,255,.84)">فهرس تفاعلي للمنصات حسب المستفيد، وقائمة الأدوات قيد التوثيق للرجوع السريع.</div>
+ </div>
+</div>
+<div class="abs row" style="left:110px;bottom:124px;gap:14px" data-a="fade"><i class="bar4" style="background:{C['petrol']};box-shadow:0 0 0 1px rgba(255,255,255,.5)"></i><i class="bar4" style="background:{C['orange']}"></i><i class="bar4" style="background:{C['gold']}"></i><i class="bar4" style="background:{C['mint']}"></i></div>
+''', dark=True, cls="sl-agenda")
+    ORDER = ([W_IDX, A_IDX, 0,1,2,3,4,5,6,7] +
              [8,9,10, 34,35,36, 37,38,39, 40] + MAG +
              [11,12,17,13,14,15,16, 42,41,43,44] + ATH +
              [20,21,22,23,24] + SAD + QUD + [25,26, 45,46] + OLY +
