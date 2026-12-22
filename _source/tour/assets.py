@@ -27,6 +27,7 @@ for i in (1,2,4,5,6,7,8):
     im=im.crop((max(0,cx-h//2),0,max(0,cx-h//2)+h,h));im.thumbnail((330,330));o[f'c{i}']=enc(im,png=True)
 for k,f in dict(d1='doc1.png',d2='doc2.png',d3='doc3.png').items(): ph(k,f,900)
 for n in 'plc_10 partner_6 vol_1 parents_12 plc_digital_1 sci_fest volcano skeleton organs_pair chem_lab chem2 smartclass2 group1 labpc_1 eng_1 civil evac_4 fac_firepump evac_7 evac_6 fac_clinic fac_radio fac_lobby fac_stairs fac_water natday1 natday2 maker1 maker2 o03'.split(): ph(n,n+'.jpg')
+ph('evac_3','evac_3.jpg',1500)
 ph('m1','plat/11-magazine.png',1300,(.0,.0,1,1));ph('m2','plat/11-magazine-03-competition.png',1300,(.18,.0,.82,.74));ph('m3','plat/11-magazine-04-archive.png',1300,(.15,.0,.85,.72))
 ph('a1','athar_p1.jpg',1100);ph('a2','athar_p2.jpg',1100);ph('a4','athar_p4.jpg',1100)
 ph('q1','plat/qudrati/06-guided-training.jpg',1024,(.13,.0,.87,.56));ph('q2','plat/qudrati/c/10-simulator-exam.jpg',1024,(.15,.04,.85,.90))

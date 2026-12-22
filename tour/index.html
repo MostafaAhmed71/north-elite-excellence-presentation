@@ -5,7 +5,8 @@
 *{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#e9f1ee;font-family:Cairo,sans-serif;color:#0B3B39}:root{--s:1}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 .sc{position:fixed;inset:0;opacity:0;transition:opacity .7s;pointer-events:none}
-[data-scrim=f] .s-f{opacity:1}
+[data-scrim=f] .s-f,[data-scrim=e] .s-e{opacity:1}
+.s-e{background:linear-gradient(0deg,rgba(2,20,30,.96) 0,rgba(2,20,30,.9) 38%,rgba(2,20,30,0) 60%)}
 .s-dn{background:linear-gradient(270deg,rgba(22,15,9,.96) 0,rgba(22,15,9,.86) 28%,rgba(22,15,9,.4) 36%,rgba(22,15,9,0) 45%)}.s-dy{background:linear-gradient(270deg,rgba(10,18,42,.96) 0,rgba(10,18,42,.86) 28%,rgba(10,18,42,.4) 36%,rgba(10,18,42,0) 45%)}.s-f{background:rgba(254,250,238,.9)}
 .s-r{background:linear-gradient(270deg,rgba(254,250,238,.96) 0,rgba(254,250,238,.92) 28%,rgba(254,250,238,.5) 36%,rgba(254,250,238,0) 45%)}
 .s-dr{background:linear-gradient(270deg,rgba(5,38,37,.94) 0,rgba(5,38,37,.84) 28%,rgba(5,38,37,.4) 36%,rgba(5,38,37,0) 45%)}
@@ -24,7 +25,7 @@ dl{display:grid;gap:4px;border-top:3px solid #E9B83F;padding-top:18px}dt{font-si
 .tw{display:grid;gap:22px}.tw div{border-top:3px solid #2BB3A3;padding-top:8px}.tw div+div{border-color:#FEAC24}.tw b{font-size:84px;line-height:1.15;font-weight:800;color:#055E5B;display:block}.tw div+div b{color:#B06E00}.tw strong{font-size:30px;display:block}.tw span{font-size:24px;line-height:1.6;color:#28504E}
 .jr{list-style:none;padding:0;display:grid;gap:12px;margin-top:8px}.jr li{display:flex;align-items:center;gap:16px;font-size:27px;color:#8FB3B0;font-weight:700}.jr b{width:46px;height:46px;border-radius:50%;border:2px solid #4c7f7c;display:grid;place-items:center;font-size:22px}.jr .ok b{background:#2BB3A3;border-color:#2BB3A3;color:#062f2e}.jr .on{color:#fff;font-size:32px}.jr .on b{background:#FEAC24;border-color:#FEAC24;color:#0B3B39}
 .ap{pointer-events:auto;cursor:pointer;justify-self:start;align-self:flex-start;font:700 27px Cairo;color:#0B3B39;background:#FEAC24;border:0;border-radius:14px;padding:14px 30px}.ap:hover{background:#ffc04f}.ap:focus-visible{outline:4px solid #fff}
-#logo{position:absolute;left:52px;top:38px;width:128px;background:rgba(255,253,246,.94);border-radius:18px;padding:10px 12px}
+#logo{position:absolute;left:52px;top:38px;width:150px;background:rgba(255,253,246,.94);border-radius:20px;padding:13px 14px 11px;box-shadow:0 14px 34px -14px rgba(30,16,4,.45)}#logo svg{display:block;width:100%;height:auto;overflow:visible}#logo path{fill:#ece5d6;stroke:#a99c83;stroke-width:.35;transition:fill 1s ease,stroke 1s}#logo .yr{fill:#cfc4ae;stroke:none}#logo .mt{fill:var(--c);stroke:none}#logo.f1 .g1,#logo.f2 .g2,#logo.f3 .g3,#logo.f4 .g4{fill:var(--c);stroke:transparent}
 #pill{position:absolute;right:64px;top:42px;font-size:24px;font-weight:700;display:flex;align-items:center;gap:12px;padding:11px 24px;border-radius:99px;background:rgba(255,253,246,.84);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;transition:opacity .4s}#pill.on{opacity:1}#pill i{width:16px;height:16px;border-radius:50%}.dk #pill{color:#FEFAEE;background:rgba(5,26,27,.6)}
 #hud{position:absolute;left:52px;bottom:44px;opacity:0;transition:opacity .4s}#hud.on{opacity:1}#dots{display:flex;gap:10px;direction:rtl}#dots b{width:44px;height:44px;border-radius:50%;background:rgba(255,253,246,.92);color:#0B3B39;display:grid;place-items:center;font-size:20px;border:3px solid transparent}#dots b.cur{border-color:#D08C0C;color:#8a5a00}#dots b.ok{background:#D08C0C;color:#fff;border-color:#D08C0C}
 #veil{position:fixed;inset:0;background:#FEFAEE;opacity:0;pointer-events:none}
@@ -37,9 +38,9 @@ dl{display:grid;gap:4px;border-top:3px solid #E9B83F;padding-top:18px}dt{font-si
 #real{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden;transform:scale(1.08);transition:opacity 1.5s ease,transform 1.9s cubic-bezier(.6,0,.3,1),visibility 1.5s}.real #real{opacity:1;visibility:visible;transform:none}
 #rv{position:fixed;inset:0;opacity:0;transition:opacity 1s;background:linear-gradient(180deg,rgba(4,34,34,.62) 0,rgba(4,34,34,.3) 45%,rgba(4,34,34,.12) 100%)}.real #rv{opacity:1}
 .hero{top:96px!important;color:#fff}.hero h1{font-size:100px;color:#fff;text-shadow:0 6px 40px rgba(0,20,20,.55)}.hero .k{color:#FFD277;font-size:40px;text-shadow:0 2px 18px rgba(0,20,20,.6)}.hero p{color:#fff!important;text-shadow:0 2px 18px rgba(0,20,20,.6)}
-.end{top:222px!important}.end .k{font-size:36px}.qrs div{width:190px;font-size:21px}</style></head><body>
-<canvas id="gl"></canvas><video id="real" src="../video/aerial2.mp4" poster="../video/aerial2.jpg" muted loop playsinline preload="auto"></video><div id="rv"></div><div class="sc s-r"></div><div class="sc s-b"></div><div class="sc s-c"></div><div class="sc s-dr"></div><div class="sc s-dn"></div><div class="sc s-dy"></div><div class="sc s-f"></div>
-<div id="ui"><img id="logo" src="../img/logo.png" alt="شعار نخبة الشمال"><div id="pill"></div><div id="hud"><div id="dots"><b>1</b><b>2</b><b>3</b><b>4</b></div></div></div>
+.end{top:548px!important}.none{display:none!important}.qrs div{width:190px;font-size:21px}</style></head><body>
+<canvas id="gl"></canvas><video id="real" src="../video/aerial2.mp4" poster="../video/aerial2.jpg" muted loop playsinline preload="auto"></video><div id="rv"></div><div class="sc s-r"></div><div class="sc s-b"></div><div class="sc s-c"></div><div class="sc s-dr"></div><div class="sc s-dn"></div><div class="sc s-dy"></div><div class="sc s-f"></div><div class="sc s-e"></div>
+<div id="ui"><div id="logo" role="img" aria-label="شعار متوسطة وثانوية نخبة الشمال الأهلية"></div><div id="pill"></div><div id="hud"><div id="dots"><b>1</b><b>2</b><b>3</b><b>4</b></div></div></div>
 <div id="veil"></div><div id="app"><iframe title="ملحق الشرائح"></iframe><button>العودة إلى الجولة</button></div>
 <div id="load"><img src="../img/logo.png" alt=""><span>نجهّز الجولة…</span><a href="../index.html?deck=1">هذا الجهاز لا يدعم العرض ثلاثي الأبعاد. افتح العرض الأصلي</a></div>
 <script src="../js/gsap.min.js"></script><script src="../tour/assets.js"></script><script src="../tour/tour.js"></script></body></html>
