@@ -1,19 +1,28 @@
 import * as THREE from 'three';
+import {gloss,lattice,khatam,shafts,latticeMat} from './fx.js';
 import {C,M,mesh,box,cyl,archFrame,wallWithArch,text,ao,bush,floorTex} from './kit.js';
 const PI=Math.PI,PL=()=>M(C.plaster,{bump:1.2,roughness:.95}),GR=()=>M('#77797b',{bump:1.6,roughness:.95});
 export const cl=v=>Math.min(1,Math.max(0,v)),ez=v=>1-Math.pow(1-cl(v),3);
 export const UP=[];const on=(k,f)=>UP.push(S=>f(S[k]||0));
 const GOLD=()=>M('#C6962E',{metalness:.55,roughness:.35});
 // ---------- shells
-export function dayHall(G,L,color){const W=7.2,H=7.4,fl=floorTex.clone();fl.repeat.set(4,L/4);fl.needsUpdate=true;
-  mesh(new THREE.PlaneGeometry(16,L+2),new THREE.MeshStandardMaterial({map:fl,roughness:.32}),[0,.001,-L/2],G,{r:[-PI/2,0,0],cast:false});box(1.5,.02,L,M(color,{roughness:.35}),[0,.012,-L/2],G,{cast:false});
-  [-1,1].forEach(s=>{box(.4,H,L,PL(),[s*(W+.2),H/2,-L/2-.4],G);ao(L,1.1,G,[s*(W-.02),.56,-L/2],[0,-s*PI/2,0]);for(let z=-5.6;z>-L;z-=14)box(.7,H,.8,GR(),[s*(W-.2),H/2,z],G);});
-  for(let z=-1;z>-L;z-=1.25)box(15,.42,.3,M('#fbf6ea'),[0,H,z],G);
+export const HALLC={1:'#0F5654',2:'#B34F1B',3:'#B07A14',4:'#1C7F78'};
+const glowP=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.filter='blur(16px)';g.fillStyle='rgba(255,206,120,.95)';g.beginPath();g.roundRect(34,34,188,188,16);g.fill();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;})();
+// bright raised panel with a warm halo: every exhibit gets its own lit stage
+export const alcove=(g,z,x,y,w,h)=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(w*1.36,h*1.36),new THREE.MeshBasicMaterial({map:glowP,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.75}));q.position.set(x,y,z-.02);g.add(q);const s=new THREE.Shape(),r=.28,a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);
+  mesh(new THREE.ExtrudeGeometry(s,{depth:.05,bevelEnabled:true,bevelSize:.02,bevelThickness:.015,bevelSegments:2}),M('#F6EFE1',{roughness:.92}),[x,y,z],g,{cast:false});const F=khatam(256,.045,'rgba(190,140,50,.42)',null);F.repeat.set(w/.9,1);const st=new THREE.Mesh(new THREE.PlaneGeometry(w-.5,.9),new THREE.MeshBasicMaterial({map:F,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}));st.position.set(x,y+h/2-.6,z+.075);g.add(st);};
+export const skylight=(G,w,z0,z1,y,sw)=>{const L=z0-z1,c=(z0+z1)/2,side=(w-sw*2)/2,m=M('#FBF5E9',{roughness:.95});[-1,1].forEach(s=>{box(side,.5,L,m,[s*(sw+side/2),y+.1,c],G);box(.05,.07,L,new THREE.MeshBasicMaterial({color:'#FFE3AE'}),[s*(sw+.0),y-.18,c],G,{cast:false});const e=new THREE.Mesh(new THREE.BoxGeometry(.06,.06,L),new THREE.MeshBasicMaterial({color:'#FFD893'}));e.position.set(s*(w/2-.42),y-.2,c);G.add(e);});lattice(sw*2,L,'#C99A3C',G,[0,y+.1,c],{r:[PI/2,0,0],cell:1.3,layers:2,cast:true});};
+export function dayHall(G,L,color,k){const W=7.2,H=7.4,fl=floorTex.clone();fl.repeat.set(4,L/4);fl.needsUpdate=true;
+  mesh(new THREE.PlaneGeometry(16,L+2),gloss(new THREE.MeshStandardMaterial({map:fl,color:'#e9ddc9',roughness:.3}),.62),[0,.001,-L/2],G,{r:[-PI/2,0,0],cast:false});
+  [-1,1].forEach(s=>{box(.4,H,L,M(HALLC[k],{bump:.9,roughness:.8}),[s*(W+.2),H/2,-L/2-.4],G);box(.1,.34,L,M('#F4EAD6'),[s*(W-.03),.17,-L/2-.4],G);for(let z=-5.6;z>-L;z-=14)box(.7,H,.8,M('#F4EAD6',{bump:.6}),[s*(W-.2),H/2,z],G);});
+  skylight(G,15,-.4,-L,H,2.6);shafts(G,Array.from({length:Math.floor(L/13)},(_,i)=>-9-i*13),7.2);
   mesh(new THREE.PlaneGeometry(30,L+4),new THREE.MeshBasicMaterial({color:'#dff0f3'}),[0,H+3,-L/2],G,{r:[PI/2,0,0],cast:false,recv:false});}
+// lattice screen on the wall facing an exhibit
+const screenWall=(G,s,z)=>{const g=wallG(G,s,z);const q=new THREE.Mesh(new THREE.PlaneGeometry(5.2,5),new THREE.MeshBasicMaterial({color:'#FFD08A'}));q.position.set(0,3.4,.012);g.add(q);lattice(5.2,5,'#C99A3C',g,[0,3.4,.13],{cell:1.04});[[0,2.56,5.4,.12],[0,-2.56,5.4,.12],[2.66,0,.12,5.2],[-2.66,0,.12,5.2]].forEach(([x,y,w,h])=>box(w,h,.18,M('#F4EAD6'),[x,3.4+y,.09],g));bush(g,[0,0,.5],1.25);};
 export function shell(G,z,{L=34,wall='#0E4B49',floor='#123f3e',top='#0a3533',a='#FEAC24',b='#2BB3A3',title,tc=C.orange,front=true}){
   const S=new THREE.Group();S.position.z=z;G.add(S);const D=M(wall,{bump:.8,roughness:.9}),W=9.4,H=8.6;
   if(front){wallWithArch(20,H,6.2,6.6,4,.4,PL(),S,[0,0,0]);archFrame(6.2,6.6,4,.5,.7,GR(),S,[0,0,0]);if(title)text([{t:title,s:.8,c:tc,y:.52}],6,1,S,[0,7.7,.45],{px:180});}
-  wallWithArch(20,H,6.2,6.6,4,.05,D,S,[0,0,-.06]);mesh(new THREE.PlaneGeometry(20,L),M(floor,{roughness:.28}),[0,.002,-L/2],S,{r:[-PI/2,0,0],cast:false});
+  wallWithArch(20,H,6.2,6.6,4,.05,D,S,[0,0,-.06]);mesh(new THREE.PlaneGeometry(20,L),gloss(new THREE.MeshStandardMaterial({color:floor,roughness:.25}),.75),[0,.002,-L/2],S,{r:[-PI/2,0,0],cast:false});
   [-1,1].forEach(s=>{box(.4,H,L,D,[s*(W+.2),H/2,-L/2],S);box(.05,.06,L,new THREE.MeshBasicMaterial({color:a}),[s*(W-.03),.12,-L/2],S,{cast:false});box(.05,.05,L,new THREE.MeshBasicMaterial({color:b}),[s*(W-.03),H-.7,-L/2],S,{cast:false});});
   box(20,H,.4,D,[0,H/2,-L],S);box(20,.2,L,M(top),[0,H+.1,-L/2],S,{cast:false});return S;}
 // group on a side wall; local +x = viewer's right, +z = toward viewer
@@ -80,13 +89,14 @@ export function volumes(par,key){const Y=[['1445 / 1446',C.petrol],['1446 / 1447
 export function buildWings(R){
   const mk=()=>new THREE.Group(),P=R.p;P.volcano.userData.fy=.95;
   // 1 — الإدارة المدرسية
-  const A=mk();dayHall(A,62,C.petrol);committee(wallG(A,1,-13),'com',R.c);chain(wallG(A,-1,-27),'chn');docs(wallG(A,1,-41),'doc',R.d);photos(wallG(A,-1,-55),'fld','A',[P.partner_6,P.plc_10,P.plc_digital_1,P.parents_12,P.vol_1]);
+  const A=mk();dayHall(A,62,C.petrol,1);committee(wallG(A,1,-13),'com',R.c);chain(wallG(A,-1,-27),'chn');docs(wallG(A,1,-41),'doc',R.d);photos(wallG(A,-1,-55),'fld','A',[P.partner_6,P.plc_10,P.plc_digital_1,P.parents_12,P.vol_1]);
   const A2=shell(A,-62,{wall:'#143A5A',floor:'#1a3a52',top:'#0c2539',title:'المجلة الرقمية',tc:C.petrol});const v=mk();v.position.set(-1.75,.2,-12.6);v.scale.setScalar(.9);A2.add(v);volumes(v,'vol');screen(A2,-2.6,-27,R.m,'msc');
   // 2 — التعليم والتعلم
-  const B=mk();dayHall(B,62,C.orange);columns(wallG(B,1,-13),'gap',[['مهارات التفكير العليا',45,C.orange],['تحليل نتائج التقويم',46.75,C.ochre],['تقويم التعلم',49,C.petrol]],{w:.8});towers(wallG(B,-1,-27),'cls');photos(wallG(B,1,-41),'fes','A',[P.sci_fest,P.volcano,P.skeleton,P.chem_lab,P.organs_pair]);photos(wallG(B,-1,-55),'lab','B',[P.group1,P.labpc_1,P.eng_1,P.smartclass2,P.chem2]);
+  const B=mk();dayHall(B,62,C.orange,2);columns(wallG(B,1,-13),'gap',[['مهارات التفكير العليا',45,C.orange],['تحليل نتائج التقويم',46.75,C.ochre],['تقويم التعلم',49,C.petrol]],{w:.8});towers(wallG(B,-1,-27),'cls');photos(wallG(B,1,-41),'fes','A',[P.sci_fest,P.volcano,P.skeleton,P.chem_lab,P.organs_pair]);photos(wallG(B,-1,-55),'lab','B',[P.group1,P.labpc_1,P.eng_1,P.smartclass2,P.chem2]);
   const B2=shell(B,-62,{wall:'#2a211a',floor:'#2b241e',top:'#15100c',a:'#E8650A',b:'#E9B83F',title:'أثر',tc:'#2a211a'});board(B2,R.a,'brd');const cu=wallG(B2,-1,-20,1.2,9.4);cubes(cu,'fun',[{n:122,cols:14,x:3.3,y:1.3,c:'#FEAC24',lit:55}],{s:.42,p:.5,two:1,base:'#6a5a4a'});box(8,.5,1.6,M('#4a3a2c'),[0,.8,.2],cu);const r2=wallG(B2,1,-20,2.8,9.4);results(r2,'atr',[[68.03,'#A89880','القياس القبلي'],[85.32,C.orange,'القياس البعدي']]);
   // 4 — البيئة المدرسية
-  const D=mk();dayHall(D,78,'#2A9D90');evac(wallG(D,1,-13.3),'evc');photos(wallG(D,-1,-27),'saf','C',[P.civil,P.evac_4,P.fac_firepump,P.evac_7,P.evac_6]);photos(wallG(D,1,-41),'fac','A',[P.fac_lobby,P.fac_clinic,P.fac_radio,P.fac_stairs,P.fac_water]);rings(wallG(D,-1,-55),'voi');photos(wallG(D,1,-69),'nat','C',[P.natday2,P.maker1,P.natday1,P.maker2,P.o03]);box(15,7.4,.4,PL(),[0,3.7,-78],D);
+  const D=mk();dayHall(D,78,'#2A9D90',4);evac(wallG(D,1,-13.3),'evc');photos(wallG(D,-1,-27),'saf','C',[P.civil,P.evac_4,P.fac_firepump,P.evac_7,P.evac_6]);photos(wallG(D,1,-41),'fac','A',[P.fac_lobby,P.fac_clinic,P.fac_radio,P.fac_stairs,P.fac_water]);rings(wallG(D,-1,-55),'voi');photos(wallG(D,1,-69),'nat','C',[P.natday2,P.maker1,P.natday1,P.maker2,P.o03]);box(15,7.4,.4,PL(),[0,3.7,-78],D);
+  const deck=(G,L)=>L.forEach(([s,z])=>{alcove(wallG(G,s,z),0,0,3.45,9.9,6.0);screenWall(G,-s,z);});deck(A,[[1,-13],[-1,-27],[1,-41],[-1,-55]]);deck(B,[[1,-13],[-1,-27],[1,-41],[-1,-55]]);deck(D,[[1,-13],[-1,-27],[1,-41],[-1,-55],[1,-69]]);
   return {1:{G:A,H:[[A2,-62]]},2:{G:B,H:[[B2,-62]]},4:{G:D,H:[]}};
 }
 export function outcomesExtra(G,R){ // more halls behind Sadara

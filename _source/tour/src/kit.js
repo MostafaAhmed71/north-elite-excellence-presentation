@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+export const FLAT=[];
 export const C={petrol:'#055E5B',ink:'#0B3B39',orange:'#E8650A',gold:'#FEAC24',ochre:'#D08C0C',teal:'#2BB3A3',cream:'#FEFAEE',plaster:'#F4EEE2',grey:'#6E7073',terra:'#C9692F'};
 export const tex=(w,h,fn,srgb=true)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');fn(g,w,h);const t=new THREE.CanvasTexture(c);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;};
 let seed=7;export const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
@@ -9,9 +11,9 @@ export const brickTex=rep(tex(512,512,(g,w,h)=>{g.fillStyle='#8d5a4a';g.fillRect
 export const stoneTex=rep(tex(1024,512,(g,w,h)=>{g.fillStyle='#5b3a22';g.fillRect(0,0,w,h);let y=0;while(y<h){const rh=16+rnd()*18;let x=-20;while(x<w){const rw=50+rnd()*130,v=rnd()*46-23|0;g.fillStyle=`rgb(${164+v},${112+v},${70+v*.8|0})`;g.fillRect(x+1,y+1,rw-2,rh-2);g.fillStyle='rgba(255,230,190,.18)';g.fillRect(x+1,y+1,rw-2,2);x+=rw;}y+=rh;}}),1,1);
 export const aoTex=tex(8,128,(g,w,h)=>{const l=g.createLinearGradient(0,0,0,h);l.addColorStop(0,'rgba(40,25,10,0)');l.addColorStop(1,'rgba(40,25,10,.42)');g.fillStyle=l;g.fillRect(0,0,w,h);});
 const cache={};
-export const M=(color,o={})=>{const k=color+JSON.stringify(o);if(cache[k])return cache[k];const {bump,...r}=o;const m=new THREE.MeshStandardMaterial({color,roughness:.85,...r});if(bump){m.bumpMap=stuccoBump;m.bumpScale=bump;}return cache[k]=m;};
+export const M=(color,o={})=>{const k=color+JSON.stringify(o);if(cache[k])return cache[k];const {bump,...r}=o;const m=(r.roughness&&r.roughness<=.5&&!r.metalness)?new THREE.MeshPhysicalMaterial({color,clearcoat:.55,clearcoatRoughness:.25,...r}):new THREE.MeshStandardMaterial({color,roughness:.85,...r});if(bump){m.bumpMap=stuccoBump;m.bumpScale=bump;}return cache[k]=m;};
 export const mesh=(geo,mat,p=[0,0,0],par,o={})=>{const m=new THREE.Mesh(geo,mat);m.position.set(...p);m.castShadow=o.cast!==false;m.receiveShadow=o.recv!==false;if(o.r)m.rotation.set(...o.r);par&&par.add(m);return m;};
-export const box=(w,h,d,mat,p,par,o)=>mesh(new THREE.BoxGeometry(w,h,d),mat,p,par,o);
+export const box=(w,h,d,mat,p,par,o)=>{const m=Math.min(w,h,d);const b=mesh(m>.09&&m<2.4&&Math.max(w,h,d)<13?new RoundedBoxGeometry(w,h,d,2,Math.min(.035,m*.18)):new THREE.BoxGeometry(w,h,d),mat,p,par,o);if(h<.035)FLAT.push(b);return b;};
 export const cyl=(a,b,h,mat,p,par,o={})=>mesh(new THREE.CylinderGeometry(a,b,h,o.seg||40),mat,p,par,o);
 // gentle pointed arch like the school's portal
 export const archPts=(P,w,h,sp)=>{P.moveTo(-w/2,0);P.lineTo(-w/2,sp);P.bezierCurveTo(-w/2,sp+(h-sp)*.62,-w*.2,h-(h-sp)*.09,0,h);P.bezierCurveTo(w*.2,h-(h-sp)*.09,w/2,sp+(h-sp)*.62,w/2,sp);P.lineTo(w/2,0);P.closePath();return P;};
@@ -28,4 +30,7 @@ export const palm=(par,p,s=1)=>{const g=new THREE.Group();g.position.set(...p);g
   const leaf=new THREE.Shape();leaf.moveTo(0,0);leaf.quadraticCurveTo(.1,.4,0,1.45);leaf.quadraticCurveTo(-.1,.4,0,0);
   for(let ring=0;ring<3;ring++)for(let i=0;i<13;i++){const geo=new THREE.ShapeGeometry(leaf,8);const a=geo.attributes.position;for(let k=0;k<a.count;k++){const y=a.getY(k);a.setZ(k,y*y*(.34+ring*.1));}geo.computeVertexNormals();const m=mesh(geo,M(['#2f7d3c','#3c9148','#276b35'][ring],{side:THREE.DoubleSide,roughness:.7}),[0,2.05,0],g);m.rotation.order='YXZ';m.rotation.set(.25+ring*.5,i/13*6.283+ring*.35,0);}
   par.add(g);return g;};
-export const bush=(par,p,s=1)=>{const g=new THREE.Group();g.position.set(...p);g.scale.setScalar(s);box(1.5,.5,.5,M('#7a4c2b'),[0,.25,0],g);for(let i=0;i<34;i++){const m=mesh(new THREE.IcosahedronGeometry(.1+rnd()*.13,0),M(['#3f8f46','#59a857','#2f7739'][i%3]),[(rnd()-.5)*1.4,.55+rnd()*.38,(rnd()-.5)*.45],g);m.rotation.set(rnd()*3,rnd()*3,0);}par.add(g);return g;};
+export const bush=(par,p,s=1)=>{const g=new THREE.Group();g.position.set(...p);g.scale.setScalar(s);box(1.5,.5,.5,M('#5b3a22',{roughness:.6}),[0,.25,0],g);box(1.54,.05,.54,M('#C6962E',{metalness:.7,roughness:.3}),[0,.47,0],g);
+  const L=new THREE.Shape();L.moveTo(0,0);L.quadraticCurveTo(.055,.1,0,.24);L.quadraticCurveTo(-.055,.1,0,0);const G=new THREE.ShapeGeometry(L,4),a=G.attributes.position;for(let k=0;k<a.count;k++)a.setZ(k,a.getY(k)*a.getY(k)*.9);G.computeVertexNormals();
+  const n=420,m=new THREE.InstancedMesh(G,new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.55}),n),o=new THREE.Object3D(),c=new THREE.Color();for(let i=0;i<n;i++){const u=rnd()*6.283,v=Math.acos(rnd()),r=.75+rnd()*.3;const d=new THREE.Vector3(Math.sin(v)*Math.cos(u),Math.cos(v),Math.sin(v)*Math.sin(u));o.position.set(d.x*.72*r,.5+d.y*.5*r,d.z*.27*r);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().add(new THREE.Vector3((rnd()-.5)*.9,.35,(rnd()-.5)*.9)).normalize());o.rotateY(rnd()*6.28);o.scale.setScalar(.8+rnd()*.7);o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,c.setHSL(.31+rnd()*.05,.42+rnd()*.2,.16+rnd()*.17));}
+  m.castShadow=m.receiveShadow=true;g.add(m);par.add(g);return g;};
