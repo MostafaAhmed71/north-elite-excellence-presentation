@@ -92,7 +92,7 @@ export function lobby(R){
     text([{t:d.t,s:.74,c:d.c,y:.62},{t:'المجال '+['الأول','الثاني','الثالث','الرابع'][i],s:.34,c:'#7a6a55',w:700,y:.16}],7.6,1.75,g,[0,8.0,.03],{px:170});
     ao(8.6,1,g,[0,.5,.02],[0,0,0]);
     // back niche glow
-    const niche=new THREE.Mesh(new THREE.PlaneGeometry(6,8),new THREE.MeshBasicMaterial({color:'#fff1cf'}));niche.position.set(0,3.4,-2.2);if(i!==2)g.add(niche);
+    const niche=new THREE.Mesh(new THREE.PlaneGeometry(6,8),new THREE.MeshBasicMaterial({color:'#fff1cf'}));niche.position.set(0,3.4,-2.2);g.add(niche);
     const lv=[-1,1].map(s=>{const p=new THREE.Group();p.position.set(s*2.2,0,-.2);const sh=new THREE.Shape();// half arch
       const x=v=>-s*v;sh.moveTo(x(0),0);sh.lineTo(x(0),3.9);sh.bezierCurveTo(x(0),3.9+2.4*.62,x(2.2-.88),6.3-2.4*.09,x(2.18),6.3);sh.lineTo(x(2.18),0);sh.closePath();
       mesh(new THREE.ExtrudeGeometry(sh,{depth:.12,bevelEnabled:false,curveSegments:24}),M(d.c,{roughness:.55}),[0,0,-.06],p);
@@ -100,7 +100,7 @@ export function lobby(R){
       cyl(.045,.045,.9,M('#f6e3b4',{metalness:.7,roughness:.25}),[-s*1.98,1.5,.2],p,{seg:12});g.add(p);p.userData.s=s;return p;});
     const med=cyl(.62,.62,.12,M('#FEFAEE'),[0,3.3,.14],g,{r:[PI/2,0,0]});const mt=text([{t:d.n,s:.62,c:d.c,y:.54,ltr:1}],1.1,1.1,g,[0,3.3,.22],{px:260});
     const ring=mesh(new THREE.TorusGeometry(.66,.05,12,48),M('#E9B83F',{metalness:.8,roughness:.25}),[0,3.3,.18],g);
-    doors.push({g,lv,med,mt,ring,d});
+    doors.push({g,lv,med,mt,ring,d,niche,ok:text([{t:'✓',s:.8,c:d.c,y:.54}],1.1,1.1,g,[0,3.3,.23],{px:260})});
     // floor inlay
     const pl=box(1.5,.02,ap-3.4,M(d.c,{roughness:.35}),[0,.012,(ap-3.4)/2+.2],g,{cast:false});
     box(.08,.024,ap-3.4,M('#E9B83F',{metalness:.6,roughness:.3}),[.85,.013,(ap-3.4)/2+.2],g,{cast:false});box(.08,.024,ap-3.4,M('#E9B83F',{metalness:.6,roughness:.3}),[-.85,.013,(ap-3.4)/2+.2],g,{cast:false});
