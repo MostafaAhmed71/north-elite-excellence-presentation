@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>جولة من الانطلاق إلى التميز · نخبة الشمال</title>
+<style>
+@font-face{font-family:Cairo;src:url(../fonts/Cairo_400Regular.ttf);font-weight:400}@font-face{font-family:Cairo;src:url(../fonts/Cairo_700Bold.ttf);font-weight:700}@font-face{font-family:Cairo;src:url(../fonts/Cairo_800ExtraBold.ttf);font-weight:800}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#e9f1ee;font-family:Cairo,sans-serif;color:#0B3B39}:root{--s:1}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+.sc{position:fixed;inset:0;opacity:0;transition:opacity .7s;pointer-events:none}
+[data-scrim=r] .s-r,[data-scrim=b] .s-b,[data-scrim=c] .s-c,[data-scrim=dr] .s-dr{opacity:1}
+.s-r{background:linear-gradient(270deg,rgba(254,250,238,.96) 0,rgba(254,250,238,.92) 28%,rgba(254,250,238,.5) 36%,rgba(254,250,238,0) 45%)}
+.s-dr{background:linear-gradient(270deg,rgba(5,38,37,.94) 0,rgba(5,38,37,.84) 28%,rgba(5,38,37,.4) 36%,rgba(5,38,37,0) 45%)}
+.s-b{background:linear-gradient(0deg,rgba(254,250,238,.97) 0,rgba(254,250,238,.93) 17%,rgba(254,250,238,0) 27%)}
+.s-c{background:radial-gradient(ellipse 48% 46% at 50% 50%,rgba(254,250,238,.96) 0,rgba(254,250,238,.8) 45%,rgba(254,250,238,0) 100%)}
+#ui{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s));pointer-events:none}
+.p{position:absolute;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.p.on{opacity:1;visibility:visible}
+.p.r{right:96px;top:0;bottom:0;width:570px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.p.top{inset:104px 0 auto;text-align:center;display:grid;gap:8px;justify-items:center}.p.bot{inset:auto 0 62px;text-align:center;display:grid;gap:4px}.p.mid{inset:0;display:grid;align-content:center;justify-items:center;text-align:center;gap:10px}
+.k{font-size:30px;font-weight:700;color:#B94E05}.dk .k{color:#FEAC24}
+h1{font-size:78px;font-weight:800;line-height:1.24;letter-spacing:0}.top h1{font-size:88px}.mid h1{font-size:136px;color:#9A6500}.bot h1{font-size:62px}h1 em{font-style:normal;color:#E8650A}.dk h1{color:#FEFAEE}.dk h1 em{color:#FEAC24}
+.p p{font-size:31px;line-height:1.7;color:#28504E}.dk .p p{color:#CFE4E1}.p p b{font-weight:800;color:#B94E05}.dk .p p b{color:#FEAC24;font-size:42px}.p small{font-size:22px;opacity:.8}.top p,.mid p{font-size:36px}
+.st{display:flex;gap:44px;font-size:28px;font-weight:700;color:#28504E}.st b{display:block;font-size:88px;line-height:1.1;font-weight:800;color:#055E5B}.st div:nth-child(2) b{color:#E8650A}
+dl{display:grid;gap:4px;border-top:3px solid #E9B83F;padding-top:18px}dt{font-size:23px;font-weight:700;color:#B94E05}dd{font-size:34px;font-weight:800;margin-bottom:12px}dd span{display:block;font-size:25px;font-weight:400;color:#28504E}
+.nt{border-top:3px solid #E8650A;padding-top:16px;font-size:26px;line-height:1.6;color:#28504E}.nt b{display:block;font-size:32px;color:#B94E05}
+.tw{display:grid;gap:22px}.tw div{border-top:3px solid #2BB3A3;padding-top:8px}.tw div+div{border-color:#FEAC24}.tw b{font-size:84px;line-height:1.15;font-weight:800;color:#055E5B;display:block}.tw div+div b{color:#B06E00}.tw strong{font-size:30px;display:block}.tw span{font-size:24px;line-height:1.6;color:#28504E}
+.jr{list-style:none;padding:0;display:grid;gap:12px;margin-top:8px}.jr li{display:flex;align-items:center;gap:16px;font-size:27px;color:#8FB3B0;font-weight:700}.jr b{width:46px;height:46px;border-radius:50%;border:2px solid #4c7f7c;display:grid;place-items:center;font-size:22px}.jr .ok b{background:#2BB3A3;border-color:#2BB3A3;color:#062f2e}.jr .on{color:#fff;font-size:32px}.jr .on b{background:#FEAC24;border-color:#FEAC24;color:#0B3B39}
+.ap{pointer-events:auto;cursor:pointer;justify-self:start;align-self:flex-start;font:700 27px Cairo;color:#0B3B39;background:#FEAC24;border:0;border-radius:14px;padding:14px 30px}.ap:hover{background:#ffc04f}.ap:focus-visible{outline:4px solid #fff}
+#logo{position:absolute;left:52px;top:38px;width:128px;background:rgba(255,253,246,.94);border-radius:18px;padding:10px 12px}
+#pill{position:absolute;right:96px;top:48px;font-size:25px;font-weight:700;display:flex;align-items:center;gap:12px;opacity:0;transition:opacity .4s}#pill.on{opacity:1}#pill i{width:16px;height:16px;border-radius:50%}.dk #pill{color:#FEFAEE}
+#hud{position:absolute;left:52px;bottom:44px;opacity:0;transition:opacity .4s}#hud.on{opacity:1}#dots{display:flex;gap:10px;direction:rtl}#dots b{width:44px;height:44px;border-radius:50%;background:rgba(255,253,246,.92);color:#0B3B39;display:grid;place-items:center;font-size:20px;border:3px solid transparent}#dots b.cur{border-color:#D08C0C;color:#8a5a00}#dots b.ok{background:#D08C0C;color:#fff;border-color:#D08C0C}
+#veil{position:fixed;inset:0;background:#FEFAEE;opacity:0;pointer-events:none}
+#app{position:fixed;inset:0;background:rgba(6,30,29,.86);opacity:0;visibility:hidden;transition:.35s;z-index:9}#app.on{opacity:1;visibility:visible}#app iframe{position:absolute;inset:4% 4% 9%;width:92%;height:87%;border:0;border-radius:18px;background:#FEFAEE}#app button{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);font:700 20px Cairo;padding:9px 30px;border:0;border-radius:12px;background:#FEAC24;color:#0B3B39;cursor:pointer}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:#FEFAEE;font-size:24px;font-weight:700;transition:opacity .8s,visibility .8s;z-index:8;text-align:center}#load img{width:200px}.ready #load{opacity:0;visibility:hidden}#load a{display:none;color:#B94E05}.nogl #load a{display:block}.nogl #load span{display:none}
+</style></head><body>
+<canvas id="gl"></canvas><div class="sc s-r"></div><div class="sc s-b"></div><div class="sc s-c"></div><div class="sc s-dr"></div>
+<div id="ui"><img id="logo" src="../img/logo.png" alt="شعار نخبة الشمال"><div id="pill"></div><div id="hud"><div id="dots"><b>1</b><b>2</b><b>3</b><b>4</b></div></div></div>
+<div id="veil"></div><div id="app"><iframe title="ملحق الشرائح"></iframe><button>العودة إلى الجولة</button></div>
+<div id="load"><img src="../img/logo.png" alt=""><span>نجهّز الجولة…</span><a href="../index.html">هذا الجهاز لا يدعم العرض ثلاثي الأبعاد. افتح العرض الأصلي</a></div>
+<script src="../js/gsap.min.js"></script><script src="assets.js"></script><script src="tour.js"></script></body></html>
